@@ -1,195 +1,714 @@
-<mxfile host="app.diagrams.net">
-  <diagram name="SD-01: Analyze Repository - Happy Path" id="sequence-1">
-    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827">
+<mxfile host="app.diagrams.net" pages="4">
+  <diagram name="🟢 SD-01: Happy Path (Cache Miss)" id="sequence-1">
+    <mxGraphModel dx="1178" dy="648" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" background="#F5F5F5" math="0" shadow="1">
       <root>
-        <mxCell id="0"/>
-        <mxCell id="1" parent="0"/>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
         
-        <!-- Actors and Components -->
-        <mxCell id="user" value="User" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;" vertex="1" parent="1">
-          <mxGeometry x="40" y="40" width="30" height="60" as="geometry"/>
+        <!-- Title Banner -->
+        <mxCell id="title-banner-1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;fontSize=14;align=center;" value="🟢 Scenario 1: Analyze Repository - Happy Path (Cache Miss → GitHub API → Cache Store)" vertex="1">
+          <mxGeometry height="40" width="1520" x="40" y="10" as="geometry" />
         </mxCell>
         
-        <mxCell id="ui" value="React UI" style="shape=umlLifeline;perimeter=lifelinePerimeter;" vertex="1" parent="1">
-          <mxGeometry x="140" y="40" width="100" height="600" as="geometry"/>
+        <!-- Actors and Lifelines -->
+        <mxCell id="user" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;" value="👤 User" vertex="1">
+          <mxGeometry height="60" width="30" x="70" y="80" as="geometry" />
         </mxCell>
         
-        <mxCell id="ctrl" value="AnalyzerController" style="shape=umlLifeline;perimeter=lifelinePerimeter;" vertex="1" parent="1">
-          <mxGeometry x="280" y="40" width="120" height="600" as="geometry"/>
+        <mxCell id="ui" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;fontStyle=1;" value="🖥️ React UI&lt;br&gt;(Frontend)" vertex="1">
+          <mxGeometry height="1050" width="110" x="150" y="80" as="geometry" />
         </mxCell>
         
-        <mxCell id="cache" value="CacheService" style="shape=umlLifeline;perimeter=lifelinePerimeter;" vertex="1" parent="1">
-          <mxGeometry x="440" y="40" width="100" height="600" as="geometry"/>
+        <mxCell id="ctrl" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;fontStyle=1;" value="🎯 Controller&lt;br&gt;(Spring Boot)" vertex="1">
+          <mxGeometry height="1050" width="130" x="300" y="80" as="geometry" />
         </mxCell>
         
-        <mxCell id="ghclient" value="GitHubApiClient" style="shape=umlLifeline;perimeter=lifelinePerimeter;" vertex="1" parent="1">
-          <mxGeometry x="580" y="40" width="120" height="600" as="geometry"/>
+        <mxCell id="service" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;fontStyle=1;" value="⚙️ AnalyzerService&lt;br&gt;(Business Logic)" vertex="1">
+          <mxGeometry height="1050" width="140" x="470" y="80" as="geometry" />
         </mxCell>
         
-        <mxCell id="github" value="GitHub API" style="shape=umlLifeline;perimeter=lifelinePerimeter;" vertex="1" parent="1">
-          <mxGeometry x="740" y="40" width="100" height="600" as="geometry"/>
+        <mxCell id="cache" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=2;fontStyle=1;" value="🗄️ CacheService&lt;br&gt;(In-Memory)" vertex="1">
+          <mxGeometry height="1050" width="120" x="650" y="80" as="geometry" />
         </mxCell>
         
-        <mxCell id="score" value="HealthScoreCalculator" style="shape=umlLifeline;perimeter=lifelinePerimeter;" vertex="1" parent="1">
-          <mxGeometry x="880" y="40" width="140" height="600" as="geometry"/>
+        <mxCell id="ghclient" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#e1d5e7;strokeColor=#9673a6;strokeWidth=2;fontStyle=1;" value="🔌 GitHubApiClient&lt;br&gt;(HTTP Client)" vertex="1">
+          <mxGeometry height="1050" width="140" x="810" y="80" as="geometry" />
         </mxCell>
         
-        <mxCell id="alert" value="AlertEngine" style="shape=umlLifeline;perimeter=lifelinePerimeter;" vertex="1" parent="1">
-          <mxGeometry x="1060" y="40" width="100" height="600" as="geometry"/>
+        <mxCell id="github" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;fontStyle=1;" value="🐙 GitHub API&lt;br&gt;(External)" vertex="1">
+          <mxGeometry height="1050" width="110" x="990" y="80" as="geometry" />
         </mxCell>
         
-        <!-- Interactions -->
-        <mxCell id="msg1" value="Enter owner/repo" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1" source="user" target="ui">
-          <mxGeometry width="80" relative="1" as="geometry"/>
+        <mxCell id="score" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;fontStyle=1;" value="🎯 ScoreCalculator" vertex="1">
+          <mxGeometry height="1050" width="130" x="1140" y="80" as="geometry" />
         </mxCell>
         
-        <mxCell id="msg2" value="POST /api/analyze" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1" source="ui" target="ctrl">
-          <mxGeometry width="80" relative="1" as="geometry"/>
+        <mxCell id="alert" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;fontStyle=1;" value="⚠️ AlertEngine" vertex="1">
+          <mxGeometry height="1050" width="110" x="1310" y="80" as="geometry" />
         </mxCell>
         
-        <mxCell id="msg3" value="get(owner/repo)" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1" source="ctrl" target="cache">
-          <mxGeometry width="80" relative="1" as="geometry"/>
+        <!-- Messages with proper Y spacing (40px between each) -->
+        <mxCell id="msg1" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#6c8ebf;rounded=1;" value="1️⃣ Enter facebook/react">
+          <mxGeometry relative="1" width="80" as="geometry">
+            <mxPoint x="85" y="180" as="sourcePoint" />
+            <mxPoint x="205" y="180" as="targetPoint" />
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
         </mxCell>
         
-        <mxCell id="msg4" value="MISS" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;" edge="1" parent="1" source="cache" target="ctrl">
-          <mxGeometry width="80" relative="1" as="geometry"/>
+        <mxCell id="msg2" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#6c8ebf;rounded=1;" value="2️⃣ GET /api/analyze?owner=facebook&amp;repo=react">
+          <mxGeometry relative="1" width="80" as="geometry">
+            <mxPoint x="205" y="220" as="sourcePoint" />
+            <mxPoint x="365" y="220" as="targetPoint" />
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
         </mxCell>
         
-        <mxCell id="msg5" value="fetchRepoDetails()" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1" source="ctrl" target="ghclient">
-          <mxGeometry width="80" relative="1" as="geometry"/>
+        <mxCell id="msg3" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#d6b656;rounded=1;" value="3️⃣ analyze(request)">
+          <mxGeometry relative="1" width="80" as="geometry">
+            <mxPoint x="365" y="260" as="sourcePoint" />
+            <mxPoint x="540" y="260" as="targetPoint" />
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
         </mxCell>
         
-        <mxCell id="msg6" value="GET /repos/{owner}/{repo}" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1" source="ghclient" target="github">
-          <mxGeometry width="80" relative="1" as="geometry"/>
+        <mxCell id="msg4" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#b85450;rounded=1;" value="4️⃣ get(&quot;facebook:react&quot;)">
+          <mxGeometry relative="1" width="80" as="geometry">
+            <mxPoint x="540" y="300" as="sourcePoint" />
+            <mxPoint x="710" y="300" as="targetPoint" />
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
         </mxCell>
         
-        <mxCell id="msg7" value="RepoDetails JSON" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;" edge="1" parent="1" source="github" target="ghclient">
-          <mxGeometry width="80" relative="1" as="geometry"/>
+        <mxCell id="msg5" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#b85450;rounded=1;" value="❌ MISS (not in cache)">
+          <mxGeometry relative="1" width="80" as="geometry">
+            <mxPoint x="710" y="340" as="sourcePoint" />
+            <mxPoint x="540" y="340" as="targetPoint" />
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
         </mxCell>
         
-        <mxCell id="msg8" value="RepoDetailsDTO" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;" edge="1" parent="1" source="ghclient" target="ctrl">
-          <mxGeometry width="80" relative="1" as="geometry"/>
+        <mxCell id="note1" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=14;verticalAlign=top;align=left;spacing=10;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=2;" value="📝 Cache Miss&#xa;Data not in cache, must fetch from GitHub API" vertex="1">
+          <mxGeometry height="70" width="220" x="820" y="280" as="geometry" />
         </mxCell>
         
-        <mxCell id="msg9" value="calculate(repo, commits)" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1" source="ctrl" target="score">
-          <mxGeometry width="80" relative="1" as="geometry"/>
+        <mxCell id="msg6" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#9673a6;rounded=1;" value="5️⃣ fetchSupportingDataParallel()">
+          <mxGeometry relative="1" width="80" as="geometry">
+            <mxPoint x="540" y="380" as="sourcePoint" />
+            <mxPoint x="880" y="380" as="targetPoint" />
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
         </mxCell>
         
-        <mxCell id="msg10" value="HealthScore (0-100)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;" edge="1" parent="1" source="score" target="ctrl">
-          <mxGeometry width="80" relative="1" as="geometry"/>
+        <mxCell id="msg7" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#82b366;rounded=1;" value="6️⃣ GET /repos/facebook/react">
+          <mxGeometry relative="1" width="80" as="geometry">
+            <mxPoint x="880" y="420" as="sourcePoint" />
+            <mxPoint x="1045" y="420" as="targetPoint" />
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
         </mxCell>
         
-        <mxCell id="msg11" value="evaluate(repo, commits)" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1" source="ctrl" target="alert">
-          <mxGeometry width="80" relative="1" as="geometry"/>
+        <mxCell id="msg8" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#82b366;rounded=1;" value="✅ RepoDetails JSON">
+          <mxGeometry relative="1" width="80" as="geometry">
+            <mxPoint x="1045" y="460" as="sourcePoint" />
+            <mxPoint x="880" y="460" as="targetPoint" />
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
         </mxCell>
         
-        <mxCell id="msg12" value="List&lt;Alert&gt;" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;" edge="1" parent="1" source="alert" target="ctrl">
-          <mxGeometry width="80" relative="1" as="geometry"/>
+        <mxCell id="note2" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=14;verticalAlign=top;align=left;spacing=10;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=2;" value="⚡ Parallel Calls&#xa;4 GitHub endpoints called simultaneously:&#xa;• /repos/{owner}/{repo}&#xa;• /repos/{owner}/{repo}/contributors&#xa;• /repos/{owner}/{repo}/languages&#xa;• /repos/{owner}/{repo}/commits" vertex="1">
+          <mxGeometry height="140" width="280" x="1140" y="420" as="geometry" />
         </mxCell>
         
-        <mxCell id="msg13" value="put(key, response, TTL)" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1" source="ctrl" target="cache">
-          <mxGeometry width="80" relative="1" as="geometry"/>
+        <mxCell id="msg9" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#9673a6;rounded=1;" value="✅ SupportingData (all 4 endpoints)">
+          <mxGeometry relative="1" width="80" as="geometry">
+            <mxPoint x="880" y="520" as="sourcePoint" />
+            <mxPoint x="540" y="520" as="targetPoint" />
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
         </mxCell>
         
-        <mxCell id="msg14" value="AnalysisResponse (source=LIVE)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;" edge="1" parent="1" source="ctrl" target="ui">
-          <mxGeometry width="80" relative="1" as="geometry"/>
+        <mxCell id="msg10" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#d6b656;rounded=1;" value="7️⃣ calculate(repoData)">
+          <mxGeometry relative="1" width="80" as="geometry">
+            <mxPoint x="540" y="580" as="sourcePoint" />
+            <mxPoint x="1205" y="580" as="targetPoint" />
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
         </mxCell>
         
-        <mxCell id="msg15" value="Render Dashboard" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;" edge="1" parent="1" source="ui" target="user">
-          <mxGeometry width="80" relative="1" as="geometry"/>
+        <mxCell id="msg11" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#d6b656;rounded=1;" value="✅ HealthScore (score=88, grade=B)">
+          <mxGeometry relative="1" width="80" as="geometry">
+            <mxPoint x="1205" y="620" as="sourcePoint" />
+            <mxPoint x="540" y="620" as="targetPoint" />
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
         </mxCell>
         
+        <mxCell id="msg12" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#d6b656;rounded=1;" value="8️⃣ evaluate(repoData)">
+          <mxGeometry relative="1" width="80" as="geometry">
+            <mxPoint x="540" y="680" as="sourcePoint" />
+            <mxPoint x="1365" y="680" as="targetPoint" />
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="msg13" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#d6b656;rounded=1;" value="✅ List&lt;Alert&gt; (2 alerts)">
+          <mxGeometry relative="1" width="80" as="geometry">
+            <mxPoint x="1365" y="720" as="sourcePoint" />
+            <mxPoint x="540" y="720" as="targetPoint" />
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="msg14" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#b85450;rounded=1;" value="9️⃣ put(&quot;facebook:react&quot;, response, TTL=10min)">
+          <mxGeometry relative="1" width="80" as="geometry">
+            <mxPoint x="540" y="780" as="sourcePoint" />
+            <mxPoint x="710" y="780" as="targetPoint" />
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="note3" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=14;verticalAlign=top;align=left;spacing=10;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=2;" value="💾 Cache Store&#xa;Response cached for 10 minutes&#xa;Future requests will hit cache" vertex="1">
+          <mxGeometry height="90" width="220" x="820" y="750" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="msg15" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#d6b656;rounded=1;" value="✅ AnalysisResponse">
+          <mxGeometry relative="1" width="80" as="geometry">
+            <mxPoint x="540" y="860" as="sourcePoint" />
+            <mxPoint x="365" y="860" as="targetPoint" />
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="msg16" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#6c8ebf;rounded=1;" value="🔟 200 OK {source: &quot;LIVE&quot;, score: 88, ...}">
+          <mxGeometry relative="1" width="80" as="geometry">
+            <mxPoint x="365" y="900" as="sourcePoint" />
+            <mxPoint x="205" y="900" as="targetPoint" />
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="msg17" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#6c8ebf;rounded=1;" value="1️⃣1️⃣ Render Dashboard (source=LIVE)">
+          <mxGeometry relative="1" width="80" as="geometry">
+            <mxPoint x="205" y="940" as="sourcePoint" />
+            <mxPoint x="85" y="940" as="targetPoint" />
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
       </root>
     </mxGraphModel>
   </diagram>
-  
-  <diagram name="SD-02: Cache Hit" id="sequence-2">
-    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827">
+  <diagram name="✅ SD-02: Cache Hit (Fast Path)" id="sequence-2">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="650" background="#F5F5F5" shadow="1">
       <root>
-        <mxCell id="0"/>
-        <mxCell id="1" parent="0"/>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
         
-        <mxCell id="user2" value="User" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;" vertex="1" parent="1">
-          <mxGeometry x="40" y="40" width="30" height="60" as="geometry"/>
+        <!-- Title Banner -->
+        <mxCell id="title-banner-2" value="✅ Scenario 2: Cache Hit - No GitHub API Call (Fast Response)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;fontSize=14;align=center;" vertex="1" parent="1">
+          <mxGeometry x="40" y="10" width="1200" height="40" as="geometry" />
         </mxCell>
         
-        <mxCell id="ui2" value="React UI" style="shape=umlLifeline;perimeter=lifelinePerimeter;" vertex="1" parent="1">
-          <mxGeometry x="140" y="40" width="100" height="400" as="geometry"/>
+        <!-- Actors -->
+        <mxCell id="user2" value="👤 User" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="70" y="80" width="30" height="60" as="geometry" />
         </mxCell>
         
-        <mxCell id="ctrl2" value="AnalyzerController" style="shape=umlLifeline;perimeter=lifelinePerimeter;" vertex="1" parent="1">
-          <mxGeometry x="280" y="40" width="120" height="400" as="geometry"/>
+        <mxCell id="ui2" value="🖥️ React UI" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="150" y="80" width="110" height="500" as="geometry" />
         </mxCell>
         
-        <mxCell id="cache2" value="CacheService" style="shape=umlLifeline;perimeter=lifelinePerimeter;" vertex="1" parent="1">
-          <mxGeometry x="440" y="40" width="100" height="400" as="geometry"/>
+        <mxCell id="ctrl2" value="🎯 Controller" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="300" y="80" width="130" height="500" as="geometry" />
         </mxCell>
         
-        <mxCell id="note1" value="No GitHub API call made&#10;Return cached data immediately" style="shape=note;whiteSpace=wrap;html=1;size=14;verticalAlign=top;align=left;spacing=10;" vertex="1" parent="1">
-          <mxGeometry x="600" y="200" width="200" height="80" as="geometry"/>
+        <mxCell id="service2" value="⚙️ AnalyzerService" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="470" y="80" width="140" height="500" as="geometry" />
         </mxCell>
         
-        <mxCell id="m1" value="Enter owner/repo" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1">
+        <mxCell id="cache2" value="🗄️ CacheService" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=2;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="650" y="80" width="120" height="500" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="github-crossed" value="🐙 GitHub API&lt;br&gt;❌ NOT CALLED" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#f5f5f5;strokeColor=#666666;strokeWidth=2;fontStyle=1;dashed=1;dashPattern=8 8;" vertex="1" parent="1">
+          <mxGeometry x="810" y="80" width="120" height="500" as="geometry" />
+        </mxCell>
+        
+        <!-- Note Box -->
+        <mxCell id="note-cache-hit" value="⚡ Performance Benefit&#xa;&#xa;• No GitHub API call&#xa;• Response time: &lt;50ms&#xa;• Data from backend JVM heap&#xa;• Fresh (&lt; 10 min old)" style="shape=note;whiteSpace=wrap;html=1;size=14;verticalAlign=top;align=left;spacing=10;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="980" y="200" width="240" height="150" as="geometry" />
+        </mxCell>
+        
+        <!-- Messages with proper spacing -->
+        <mxCell id="m1" value="1️⃣ Enters facebook/react (again)" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#6c8ebf;rounded=1;" edge="1" parent="1">
           <mxGeometry width="80" relative="1" as="geometry">
-            <mxPoint x="70" y="120" as="sourcePoint"/>
-            <mxPoint x="190" y="120" as="targetPoint"/>
+            <mxPoint x="85" y="180" as="sourcePoint" />
+            <mxPoint x="205" y="180" as="targetPoint" />
+            <mxPoint y="-10" as="offset" />
           </mxGeometry>
         </mxCell>
         
-        <mxCell id="m2" value="POST /api/analyze" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1">
+        <mxCell id="m2" value="2️⃣ GET /api/analyze?owner=facebook&amp;repo=react" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#6c8ebf;rounded=1;" edge="1" parent="1">
           <mxGeometry width="80" relative="1" as="geometry">
-            <mxPoint x="190" y="150" as="sourcePoint"/>
-            <mxPoint x="340" y="150" as="targetPoint"/>
+            <mxPoint x="205" y="220" as="sourcePoint" />
+            <mxPoint x="365" y="220" as="targetPoint" />
+            <mxPoint y="-10" as="offset" />
           </mxGeometry>
         </mxCell>
         
-        <mxCell id="m3" value="get(owner/repo)" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1">
+        <mxCell id="m3" value="3️⃣ analyze(request)" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#d6b656;rounded=1;" edge="1" parent="1">
           <mxGeometry width="80" relative="1" as="geometry">
-            <mxPoint x="340" y="180" as="sourcePoint"/>
-            <mxPoint x="490" y="180" as="targetPoint"/>
+            <mxPoint x="365" y="260" as="sourcePoint" />
+            <mxPoint x="540" y="260" as="targetPoint" />
+            <mxPoint y="-10" as="offset" />
           </mxGeometry>
         </mxCell>
         
-        <mxCell id="m4" value="HIT - CachedResponse" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;" edge="1" parent="1">
+        <mxCell id="m4" value="4️⃣ get(&quot;facebook:react&quot;)" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#b85450;rounded=1;" edge="1" parent="1">
           <mxGeometry width="80" relative="1" as="geometry">
-            <mxPoint x="490" y="210" as="sourcePoint"/>
-            <mxPoint x="340" y="210" as="targetPoint"/>
+            <mxPoint x="540" y="300" as="sourcePoint" />
+            <mxPoint x="710" y="300" as="targetPoint" />
+            <mxPoint y="-10" as="offset" />
           </mxGeometry>
         </mxCell>
         
-        <mxCell id="m5" value="AnalysisResponse (source=CACHE)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;" edge="1" parent="1">
+        <!-- Cache Hit Box -->
+        <mxCell id="cache-hit-box" value="💾 Cache Lookup&#xa;Entry found in ConcurrentHashMap&#xa;TTL check: Not expired" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=2;align=left;verticalAlign=top;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="650" y="330" width="120" height="80" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="m5" value="✅ HIT - AnalysisResponse&lt;br&gt;{source: &quot;CACHE&quot;, cachedAt: &quot;10:05&quot;}" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#b85450;rounded=1;" edge="1" parent="1">
           <mxGeometry width="80" relative="1" as="geometry">
-            <mxPoint x="340" y="290" as="sourcePoint"/>
-            <mxPoint x="190" y="290" as="targetPoint"/>
+            <mxPoint x="710" y="420" as="sourcePoint" />
+            <mxPoint x="540" y="420" as="targetPoint" />
+            <mxPoint y="-10" as="offset" />
           </mxGeometry>
         </mxCell>
         
-        <mxCell id="m6" value="Dashboard with Cached indicator" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;" edge="1" parent="1">
+        <mxCell id="m6" value="✅ 200 OK {source: &quot;CACHE&quot;, ...}" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#d6b656;rounded=1;" edge="1" parent="1">
           <mxGeometry width="80" relative="1" as="geometry">
-            <mxPoint x="190" y="320" as="sourcePoint"/>
-            <mxPoint x="70" y="320" as="targetPoint"/>
+            <mxPoint x="540" y="460" as="sourcePoint" />
+            <mxPoint x="365" y="460" as="targetPoint" />
+            <mxPoint y="-10" as="offset" />
           </mxGeometry>
         </mxCell>
         
+        <mxCell id="m7" value="5️⃣ 200 OK {source: &quot;CACHE&quot;}" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#6c8ebf;rounded=1;" edge="1" parent="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="365" y="500" as="sourcePoint" />
+            <mxPoint x="205" y="500" as="targetPoint" />
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="m8" value="6️⃣ Dashboard + &quot;Cached 5 min ago&quot; badge" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#6c8ebf;rounded=1;" edge="1" parent="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="205" y="540" as="sourcePoint" />
+            <mxPoint x="85" y="540" as="targetPoint" />
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
       </root>
     </mxGraphModel>
   </diagram>
-  
-  <diagram name="SD-03: API Failure - Stale Fallback" id="sequence-3">
-    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827">
+  <diagram name="⚠️ SD-03: API Failure → Stale Cache" id="sequence-3">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="850" background="#F5F5F5" shadow="1">
       <root>
-        <mxCell id="0"/>
-        <mxCell id="1" parent="0"/>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
         
-        <mxCell id="note-stale" value="Stale-while-revalidate strategy:&#10;Returns expired entry if exists" style="shape=note;whiteSpace=wrap;html=1;size=14;verticalAlign=top;align=left;spacing=10;" vertex="1" parent="1">
-          <mxGeometry x="700" y="300" width="220" height="70" as="geometry"/>
+        <!-- Title Banner -->
+        <mxCell id="title-banner-3" value="⚠️ Scenario 3: GitHub API Down → Stale Cache Fallback (Degradation Strategy)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;fontSize=14;align=center;" vertex="1" parent="1">
+          <mxGeometry x="40" y="10" width="1300" height="40" as="geometry" />
         </mxCell>
         
-        <!-- This diagram follows same pattern but shows error handling -->
-        <mxCell id="title3" value="GitHub API Failure → Stale Cache Fallback" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="1">
-          <mxGeometry x="400" y="10" width="300" height="20" as="geometry"/>
+        <!-- Actors -->
+        <mxCell id="user3" value="👤 User" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="70" y="80" width="30" height="60" as="geometry" />
         </mxCell>
         
+        <mxCell id="ui3" value="🖥️ React UI" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="150" y="80" width="110" height="700" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="ctrl3" value="🎯 Controller" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="300" y="80" width="130" height="700" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="service3" value="⚙️ AnalyzerService" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="470" y="80" width="140" height="700" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="cache3" value="🗄️ CacheService" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=2;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="650" y="80" width="120" height="700" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="ghclient3" value="🔌 GitHubApiClient" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#e1d5e7;strokeColor=#9673a6;strokeWidth=2;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="810" y="80" width="140" height="700" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="github3" value="🐙 GitHub API&lt;br&gt;❌ DOWN" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=2;fontStyle=1;dashed=1;dashPattern=8 8;" vertex="1" parent="1">
+          <mxGeometry x="990" y="80" width="120" height="700" as="geometry" />
+        </mxCell>
+        
+        <!-- Degradation Note -->
+        <mxCell id="note-degradation" value="🔄 Degradation Strategy&#xa;&#xa;1. Try fresh cache (&lt;10 min)&#xa;2. Try stale cache (10-70 min) ✅&#xa;3. Try mock data (last resort)&#xa;&#xa;Better to show old data&#xa;than error page!" style="shape=note;whiteSpace=wrap;html=1;size=14;verticalAlign=top;align=left;spacing=10;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1150" y="280" width="240" height="180" as="geometry" />
+        </mxCell>
+        
+        <!-- Messages with proper spacing -->
+        <mxCell id="msg3-1" value="1️⃣ Enters google/tensorflow" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#6c8ebf;rounded=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="85" y="180" as="sourcePoint" />
+            <mxPoint x="205" y="180" as="targetPoint" />
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="msg3-2" value="2️⃣ GET /api/analyze" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#6c8ebf;rounded=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="205" y="220" as="sourcePoint" />
+            <mxPoint x="365" y="220" as="targetPoint" />
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="msg3-3" value="3️⃣ analyze(request)" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#d6b656;rounded=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="365" y="260" as="sourcePoint" />
+            <mxPoint x="540" y="260" as="targetPoint" />
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="msg3-4" value="4️⃣ get(&quot;google:tensorflow&quot;)" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#b85450;rounded=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="540" y="300" as="sourcePoint" />
+            <mxPoint x="710" y="300" as="targetPoint" />
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="msg3-5" value="❌ MISS (expired 15 min ago)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#b85450;rounded=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="710" y="340" as="sourcePoint" />
+            <mxPoint x="540" y="340" as="targetPoint" />
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="msg3-6" value="5️⃣ fetchSupportingDataParallel()" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#9673a6;rounded=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="540" y="380" as="sourcePoint" />
+            <mxPoint x="880" y="380" as="targetPoint" />
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="msg3-7" value="6️⃣ GET /repos/google/tensorflow" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#b85450;rounded=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="880" y="420" as="sourcePoint" />
+            <mxPoint x="1050" y="420" as="targetPoint" />
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- Error Response -->
+        <mxCell id="error-box" value="💥 GitHub Down&#xa;503 Service Unavailable&#xa;Timeout / Connection refused" style="shape=hexagon;perimeter=hexagonPerimeter2;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="980" y="450" width="140" height="80" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="msg3-8" value="❌ GitHubApiException (503)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#b85450;rounded=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1050" y="540" as="sourcePoint" />
+            <mxPoint x="880" y="540" as="targetPoint" />
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="msg3-9" value="❌ throw GitHubApiException" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#b85450;rounded=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="880" y="580" as="sourcePoint" />
+            <mxPoint x="540" y="580" as="targetPoint" />
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- Try Stale Cache -->
+        <mxCell id="msg3-10" value="7️⃣ getStale(&quot;google:tensorflow&quot;)" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#d79b00;rounded=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="540" y="620" as="sourcePoint" />
+            <mxPoint x="710" y="620" as="targetPoint" />
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- Stale Cache Box -->
+        <mxCell id="stale-cache-box" value="🕰️ Stale Cache Lookup&#xa;Ignore TTL, return if exists&#xa;Entry found (15 min old)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=2;align=left;verticalAlign=top;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="650" y="650" width="120" height="90" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="msg3-11" value="✅ AnalysisResponse&lt;br&gt;{source: &quot;STALE&quot;, cachedAt: &quot;09:45&quot;}" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#d79b00;rounded=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="710" y="750" as="sourcePoint" />
+            <mxPoint x="540" y="750" as="targetPoint" />
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="msg3-12" value="✅ 200 OK {source: &quot;STALE&quot;, notice: &quot;GitHub unreachable...&quot;}" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#d6b656;rounded=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="540" y="790" as="sourcePoint" />
+            <mxPoint x="365" y="790" as="targetPoint" />
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="msg3-13" value="8️⃣ 200 OK {source: &quot;STALE&quot;}" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#6c8ebf;rounded=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="365" y="830" as="sourcePoint" />
+            <mxPoint x="205" y="830" as="targetPoint" />
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="msg3-14" value="9️⃣ Dashboard + ⚠️ &quot;Showing old data (15 min)&quot;" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#6c8ebf;rounded=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="205" y="870" as="sourcePoint" />
+            <mxPoint x="85" y="870" as="targetPoint" />
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="🔌 SD-04: Offline Mode Analysis" id="sequence-4">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1150" background="#F5F5F5" shadow="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        
+        <!-- Title Banner -->
+        <mxCell id="title-banner-4" value="🔌 Scenario 4: User Toggles Offline → Analyzes Repo (Data from Backend Cache)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;fontSize=14;align=center;" vertex="1" parent="1">
+          <mxGeometry x="40" y="10" width="1500" height="40" as="geometry" />
+        </mxCell>
+        
+        <!-- Actors and Lifelines -->
+        <mxCell id="user4" value="👤 User" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="70" y="80" width="30" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="ui4" value="🖥️ React UI" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="150" y="80" width="110" height="1000" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="context4" value="📦 OfflineContext&lt;br&gt;(State)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="300" y="80" width="130" height="1000" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="storage4" value="💾 sessionStorage&lt;br&gt;(Browser)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#f5f5f5;strokeColor=#666666;strokeWidth=2;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="470" y="80" width="130" height="1000" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="http4" value="🔌 httpClient&lt;br&gt;(Interceptor)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#e1d5e7;strokeColor=#9673a6;strokeWidth=2;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="640" y="80" width="120" height="1000" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="ctrl4" value="🎯 Controller" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="800" y="80" width="120" height="1000" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="service4" value="⚙️ AnalyzerService" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="960" y="80" width="140" height="1000" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="cache4" value="🗄️ InMemoryCache&lt;br&gt;(Backend JVM)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=2;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1140" y="80" width="140" height="1000" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="github4" value="🐙 GitHub API&lt;br&gt;❌ NOT CALLED" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#f5f5f5;strokeColor=#666666;strokeWidth=2;fontStyle=1;dashed=1;dashPattern=8 8;" vertex="1" parent="1">
+          <mxGeometry x="1320" y="80" width="130" height="1000" as="geometry" />
+        </mxCell>
+        
+        <!-- Phase 1: Toggle Offline -->
+        <mxCell id="phase1-label" value="📍 PHASE 1: User Toggles Offline Mode" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;align=left;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="40" y="170" width="400" height="30" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="msg4-1" value="1️⃣ Click &quot;Go Offline&quot; toggle" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#6c8ebf;rounded=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="85" y="220" as="sourcePoint" />
+            <mxPoint x="205" y="220" as="targetPoint" />
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="msg4-2" value="2️⃣ toggleOffline()" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#6c8ebf;rounded=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="205" y="260" as="sourcePoint" />
+            <mxPoint x="365" y="260" as="targetPoint" />
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="msg4-3" value="3️⃣ setItem('offlineMode', 'true')" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#666666;rounded=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="365" y="300" as="sourcePoint" />
+            <mxPoint x="535" y="300" as="targetPoint" />
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="msg4-4" value="✅ Stored" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#666666;rounded=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="535" y="340" as="sourcePoint" />
+            <mxPoint x="365" y="340" as="targetPoint" />
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="msg4-5" value="4️⃣ State: isOffline = true" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#6c8ebf;rounded=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="365" y="380" as="sourcePoint" />
+            <mxPoint x="205" y="380" as="targetPoint" />
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="msg4-6" value="5️⃣ Display 🔌 Offline badge" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#6c8ebf;rounded=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="205" y="420" as="sourcePoint" />
+            <mxPoint x="85" y="420" as="targetPoint" />
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- Phase 2: Analyze in Offline Mode -->
+        <mxCell id="phase2-label" value="📍 PHASE 2: Analyze Repository in Offline Mode" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;align=left;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="40" y="470" width="450" height="30" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="msg4-7" value="6️⃣ Enter facebook/react + Click Analyze" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#6c8ebf;rounded=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="85" y="520" as="sourcePoint" />
+            <mxPoint x="205" y="520" as="targetPoint" />
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="msg4-8" value="7️⃣ analyzeRepo('facebook', 'react')" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#9673a6;rounded=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="205" y="560" as="sourcePoint" />
+            <mxPoint x="700" y="560" as="targetPoint" />
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- Interceptor reads sessionStorage -->
+        <mxCell id="msg4-9" value="8️⃣ getItem('offlineMode')" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#666666;rounded=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="700" y="600" as="sourcePoint" />
+            <mxPoint x="535" y="600" as="targetPoint" />
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="msg4-10" value="✅ Returns 'true'" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#666666;rounded=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="535" y="640" as="sourcePoint" />
+            <mxPoint x="700" y="640" as="targetPoint" />
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- Note Box -->
+        <mxCell id="note4-1" value="📨 Request Interceptor&#xa;Reads toggle state from&#xa;sessionStorage and adds&#xa;X-Offline-Mode header" style="shape=note;whiteSpace=wrap;html=1;size=14;verticalAlign=top;align=left;spacing=10;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=2;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="40" y="600" width="200" height="100" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="msg4-11" value="9️⃣ GET /api/analyze?owner=facebook&amp;repo=react&lt;br&gt;Header: X-Offline-Mode: true" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#9673a6;rounded=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="700" y="680" as="sourcePoint" />
+            <mxPoint x="860" y="680" as="targetPoint" />
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="msg4-12" value="1️⃣0️⃣ analyze(request{offlineMode=true})" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#d6b656;rounded=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="860" y="720" as="sourcePoint" />
+            <mxPoint x="1030" y="720" as="targetPoint" />
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- Service checks offline mode -->
+        <mxCell id="offline-check" value="🚦 Offline Mode Check&#xa;if (offlineMode == true)&#xa;→ Call getOfflineFallback()" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=2;align=left;verticalAlign=top;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="960" y="750" width="140" height="90" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="msg4-13" value="1️⃣1️⃣ get(&quot;facebook:react&quot;)" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#b85450;rounded=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1030" y="850" as="sourcePoint" />
+            <mxPoint x="1210" y="850" as="targetPoint" />
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- Cache lookup box -->
+        <mxCell id="cache-lookup" value="💾 Cache Lookup&#xa;Check ConcurrentHashMap&#xa;TTL check: expired?" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=2;align=left;verticalAlign=top;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="1140" y="880" width="140" height="80" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="msg4-14" value="✅ HIT - AnalysisResponse&lt;br&gt;{source: &quot;CACHE&quot;, cachedAt: &quot;09:55&quot;}" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#b85450;rounded=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1210" y="970" as="sourcePoint" />
+            <mxPoint x="1030" y="970" as="targetPoint" />
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- Key Insight Note -->
+        <mxCell id="note4-key" value="💡 KEY INSIGHT&#xa;&#xa;Data comes from BACKEND&#xa;InMemoryCache (JVM heap),&#xa;NOT from frontend!&#xa;&#xa;sessionStorage only stores&#xa;toggle state (&quot;true&quot;/&quot;false&quot;)" style="shape=note;whiteSpace=wrap;html=1;size=14;verticalAlign=top;align=left;spacing=10;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1320" y="800" width="230" height="180" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="msg4-15" value="✅ 200 OK {source: &quot;CACHE&quot;, ...}" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#d6b656;rounded=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1030" y="1010" as="sourcePoint" />
+            <mxPoint x="860" y="1010" as="targetPoint" />
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="msg4-16" value="1️⃣2️⃣ 200 OK {source: &quot;CACHE&quot;}" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#9673a6;rounded=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="860" y="1050" as="sourcePoint" />
+            <mxPoint x="700" y="1050" as="targetPoint" />
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="msg4-17" value="1️⃣3️⃣ AnalysisResponse" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#6c8ebf;rounded=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="700" y="1090" as="sourcePoint" />
+            <mxPoint x="205" y="1090" as="targetPoint" />
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="msg4-18" value="1️⃣4️⃣ Dashboard + ⚠️ &quot;Offline. Cached 5 min ago&quot;" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#6c8ebf;rounded=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="205" y="1130" as="sourcePoint" />
+            <mxPoint x="85" y="1130" as="targetPoint" />
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- Summary Box -->
+        <mxCell id="summary-box" value="📊 SUMMARY: Offline Mode Data Flow&#xa;&#xa;1. Toggle stored in browser sessionStorage (&quot;true&quot;)&#xa;2. HTTP interceptor reads toggle, adds X-Offline-Mode header&#xa;3. Backend reads header, sets offlineMode flag&#xa;4. Service checks BACKEND cache (InMemoryCache in JVM)&#xa;5. Data returned from backend cache (NOT frontend storage)&#xa;6. GitHub API never called in offline mode" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;align=left;verticalAlign=top;spacing=10;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1180" width="1510" height="100" as="geometry" />
+        </mxCell>
       </root>
     </mxGraphModel>
   </diagram>
