@@ -1,0 +1,301 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<coverage generated="1796901633727" clover="3.2.0">
+  <project timestamp="1796901633727" name="All files">
+    <metrics statements="214" coveredstatements="150" conditionals="218" coveredconditionals="149" methods="67" coveredmethods="44" elements="499" coveredelements="343" complexity="0" loc="214" ncloc="214" packages="9" files="18" classes="18"/>
+    <package name="src">
+      <metrics statements="3" coveredstatements="0" conditionals="0" coveredconditionals="0" methods="3" coveredmethods="0"/>
+      <file name="App.js" path="C:\Users\niksoni\Documents\Case study\github-repository-analyzer\frontend\src\App.js">
+        <metrics statements="3" coveredstatements="0" conditionals="0" coveredconditionals="0" methods="3" coveredmethods="0"/>
+        <line num="9" count="0" type="stmt"/>
+        <line num="10" count="0" type="stmt"/>
+        <line num="13" count="0" type="stmt"/>
+      </file>
+    </package>
+    <package name="src.components.common">
+      <metrics statements="9" coveredstatements="9" conditionals="17" coveredconditionals="17" methods="3" coveredmethods="3"/>
+      <file name="AlertCard.js" path="C:\Users\niksoni\Documents\Case study\github-repository-analyzer\frontend\src\components\common\AlertCard.js">
+        <metrics statements="4" coveredstatements="4" conditionals="2" coveredconditionals="2" methods="1" coveredmethods="1"/>
+        <line num="5" count="3" type="stmt"/>
+        <line num="13" count="8" type="stmt"/>
+        <line num="14" count="8" type="cond" truecount="2" falsecount="0"/>
+        <line num="16" count="8" type="stmt"/>
+      </file>
+      <file name="DataSourceBanner.js" path="C:\Users\niksoni\Documents\Case study\github-repository-analyzer\frontend\src\components\common\DataSourceBanner.js">
+        <metrics statements="3" coveredstatements="3" conditionals="7" coveredconditionals="7" methods="1" coveredmethods="1"/>
+        <line num="7" count="13" type="stmt"/>
+        <line num="8" count="13" type="cond" truecount="3" falsecount="0"/>
+        <line num="10" count="13" type="stmt"/>
+      </file>
+      <file name="StatCard.js" path="C:\Users\niksoni\Documents\Case study\github-repository-analyzer\frontend\src\components\common\StatCard.js">
+        <metrics statements="2" coveredstatements="2" conditionals="8" coveredconditionals="8" methods="1" coveredmethods="1"/>
+        <line num="6" count="19" type="cond" truecount="4" falsecount="0"/>
+        <line num="8" count="19" type="stmt"/>
+      </file>
+    </package>
+    <package name="src.components.dashboard">
+      <metrics statements="21" coveredstatements="15" conditionals="12" coveredconditionals="10" methods="12" coveredmethods="6"/>
+      <file name="AnalysisDashboard.js" path="C:\Users\niksoni\Documents\Case study\github-repository-analyzer\frontend\src\components\dashboard\AnalysisDashboard.js">
+        <metrics statements="4" coveredstatements="2" conditionals="10" coveredconditionals="8" methods="3" coveredmethods="1"/>
+        <line num="11" count="3" type="stmt"/>
+        <line num="13" count="3" type="stmt"/>
+        <line num="46" count="0" type="stmt"/>
+        <line num="73" count="0" type="stmt"/>
+      </file>
+      <file name="HealthScorePanel.js" path="C:\Users\niksoni\Documents\Case study\github-repository-analyzer\frontend\src\components\dashboard\HealthScorePanel.js">
+        <metrics statements="6" coveredstatements="5" conditionals="0" coveredconditionals="0" methods="3" coveredmethods="2"/>
+        <line num="7" count="3" type="stmt"/>
+        <line num="8" count="3" type="stmt"/>
+        <line num="10" count="3" type="stmt"/>
+        <line num="17" count="3" type="stmt"/>
+        <line num="57" count="0" type="stmt"/>
+        <line num="65" count="12" type="stmt"/>
+      </file>
+      <file name="LanguageDistributionPanel.js" path="C:\Users\niksoni\Documents\Case study\github-repository-analyzer\frontend\src\components\dashboard\LanguageDistributionPanel.js">
+        <metrics statements="11" coveredstatements="8" conditionals="2" coveredconditionals="2" methods="6" coveredmethods="3"/>
+        <line num="5" count="2" type="stmt"/>
+        <line num="8" count="3" type="stmt"/>
+        <line num="10" count="3" type="stmt"/>
+        <line num="11" count="0" type="stmt"/>
+        <line num="12" count="1" type="stmt"/>
+        <line num="14" count="3" type="cond" truecount="2" falsecount="0"/>
+        <line num="15" count="2" type="stmt"/>
+        <line num="23" count="1" type="stmt"/>
+        <line num="42" count="1" type="stmt"/>
+        <line num="45" count="0" type="stmt"/>
+        <line num="48" count="0" type="stmt"/>
+      </file>
+    </package>
+    <package name="src.components.layout">
+      <metrics statements="6" coveredstatements="6" conditionals="8" coveredconditionals="8" methods="2" coveredmethods="2"/>
+      <file name="Header.js" path="C:\Users\niksoni\Documents\Case study\github-repository-analyzer\frontend\src\components\layout\Header.js">
+        <metrics statements="6" coveredstatements="6" conditionals="8" coveredconditionals="8" methods="2" coveredmethods="2"/>
+        <line num="6" count="1" type="stmt"/>
+        <line num="13" count="10" type="stmt"/>
+        <line num="14" count="10" type="stmt"/>
+        <line num="16" count="10" type="stmt"/>
+        <line num="25" count="30" type="stmt"/>
+        <line num="26" count="30" type="stmt"/>
+      </file>
+    </package>
+    <package name="src.components.search">
+      <metrics statements="11" coveredstatements="11" conditionals="17" coveredconditionals="17" methods="4" coveredmethods="4"/>
+      <file name="SearchBar.js" path="C:\Users\niksoni\Documents\Case study\github-repository-analyzer\frontend\src\components\search\SearchBar.js">
+        <metrics statements="11" coveredstatements="11" conditionals="17" coveredconditionals="17" methods="4" coveredmethods="4"/>
+        <line num="12" count="208" type="stmt"/>
+        <line num="13" count="208" type="stmt"/>
+        <line num="16" count="12" type="stmt"/>
+        <line num="17" count="12" type="stmt"/>
+        <line num="18" count="12" type="cond" truecount="2" falsecount="0"/>
+        <line num="19" count="2" type="stmt"/>
+        <line num="20" count="2" type="stmt"/>
+        <line num="22" count="10" type="stmt"/>
+        <line num="26" count="158" type="cond" truecount="2" falsecount="0"/>
+        <line num="29" count="208" type="stmt"/>
+        <line num="35" count="152" type="stmt"/>
+      </file>
+    </package>
+    <package name="src.contexts">
+      <metrics statements="33" coveredstatements="33" conditionals="4" coveredconditionals="4" methods="9" coveredmethods="9"/>
+      <file name="AnalysisContext.js" path="C:\Users\niksoni\Documents\Case study\github-repository-analyzer\frontend\src\contexts\AnalysisContext.js">
+        <metrics statements="21" coveredstatements="21" conditionals="2" coveredconditionals="2" methods="4" coveredmethods="4"/>
+        <line num="4" count="2" type="stmt"/>
+        <line num="7" count="22" type="stmt"/>
+        <line num="8" count="22" type="stmt"/>
+        <line num="9" count="22" type="stmt"/>
+        <line num="11" count="22" type="stmt"/>
+        <line num="12" count="6" type="stmt"/>
+        <line num="13" count="6" type="stmt"/>
+        <line num="14" count="6" type="stmt"/>
+        <line num="15" count="6" type="stmt"/>
+        <line num="16" count="3" type="stmt"/>
+        <line num="17" count="3" type="stmt"/>
+        <line num="19" count="2" type="stmt"/>
+        <line num="20" count="2" type="stmt"/>
+        <line num="24" count="22" type="stmt"/>
+        <line num="25" count="1" type="stmt"/>
+        <line num="26" count="1" type="stmt"/>
+        <line num="27" count="1" type="stmt"/>
+        <line num="30" count="22" type="stmt"/>
+        <line num="38" count="28" type="stmt"/>
+        <line num="39" count="26" type="cond" truecount="2" falsecount="0"/>
+        <line num="40" count="22" type="stmt"/>
+      </file>
+      <file name="OfflineModeContext.js" path="C:\Users\niksoni\Documents\Case study\github-repository-analyzer\frontend\src\contexts\OfflineModeContext.js">
+        <metrics statements="12" coveredstatements="12" conditionals="2" coveredconditionals="2" methods="5" coveredmethods="5"/>
+        <line num="3" count="4" type="stmt"/>
+        <line num="6" count="31" type="stmt"/>
+        <line num="7" count="26" type="stmt"/>
+        <line num="10" count="31" type="stmt"/>
+        <line num="11" count="5" type="stmt"/>
+        <line num="12" count="5" type="stmt"/>
+        <line num="15" count="31" type="stmt"/>
+        <line num="16" count="3" type="stmt"/>
+        <line num="19" count="31" type="stmt"/>
+        <line num="27" count="24" type="stmt"/>
+        <line num="28" count="23" type="cond" truecount="2" falsecount="0"/>
+        <line num="29" count="19" type="stmt"/>
+      </file>
+    </package>
+    <package name="src.pages">
+      <metrics statements="61" coveredstatements="26" conditionals="96" coveredconditionals="50" methods="16" coveredmethods="5"/>
+      <file name="AnalyzePage.js" path="C:\Users\niksoni\Documents\Case study\github-repository-analyzer\frontend\src\pages\AnalyzePage.js">
+        <metrics statements="3" coveredstatements="3" conditionals="12" coveredconditionals="12" methods="1" coveredmethods="1"/>
+        <line num="8" count="12" type="stmt"/>
+        <line num="9" count="11" type="stmt"/>
+        <line num="11" count="11" type="stmt"/>
+      </file>
+      <file name="ComparePage.js" path="C:\Users\niksoni\Documents\Case study\github-repository-analyzer\frontend\src\pages\ComparePage.js">
+        <metrics statements="25" coveredstatements="23" conditionals="44" coveredconditionals="38" methods="4" coveredmethods="4"/>
+        <line num="9" count="16" type="stmt"/>
+        <line num="10" count="15" type="stmt"/>
+        <line num="11" count="15" type="stmt"/>
+        <line num="12" count="15" type="stmt"/>
+        <line num="13" count="15" type="stmt"/>
+        <line num="14" count="15" type="stmt"/>
+        <line num="17" count="2" type="cond" truecount="3" falsecount="1"/>
+        <line num="18" count="0" type="stmt"/>
+        <line num="19" count="0" type="stmt"/>
+        <line num="21" count="2" type="stmt"/>
+        <line num="22" count="2" type="stmt"/>
+        <line num="23" count="2" type="stmt"/>
+        <line num="24" count="2" type="stmt"/>
+        <line num="25" count="2" type="stmt"/>
+        <line num="26" count="2" type="stmt"/>
+        <line num="30" count="1" type="stmt"/>
+        <line num="31" count="1" type="stmt"/>
+        <line num="33" count="1" type="cond" truecount="1" falsecount="1"/>
+        <line num="35" count="2" type="stmt"/>
+        <line num="39" count="15" type="cond" truecount="2" falsecount="0"/>
+        <line num="40" count="15" type="cond" truecount="2" falsecount="0"/>
+        <line num="42" count="15" type="cond" truecount="2" falsecount="0"/>
+        <line num="46" count="15" type="stmt"/>
+        <line num="56" count="3" type="stmt"/>
+        <line num="69" count="2" type="stmt"/>
+      </file>
+      <file name="TrendsPage.js" path="C:\Users\niksoni\Documents\Case study\github-repository-analyzer\frontend\src\pages\TrendsPage.js">
+        <metrics statements="33" coveredstatements="0" conditionals="40" coveredconditionals="0" methods="11" coveredmethods="0"/>
+        <line num="6" count="0" type="stmt"/>
+        <line num="16" count="0" type="cond" truecount="0" falsecount="2"/>
+        <line num="17" count="0" type="cond" truecount="0" falsecount="2"/>
+        <line num="18" count="0" type="cond" truecount="0" falsecount="2"/>
+        <line num="19" count="0" type="stmt"/>
+        <line num="23" count="0" type="stmt"/>
+        <line num="24" count="0" type="stmt"/>
+        <line num="25" count="0" type="stmt"/>
+        <line num="26" count="0" type="stmt"/>
+        <line num="27" count="0" type="stmt"/>
+        <line num="28" count="0" type="stmt"/>
+        <line num="31" count="0" type="cond" truecount="0" falsecount="4"/>
+        <line num="32" count="0" type="stmt"/>
+        <line num="33" count="0" type="stmt"/>
+        <line num="35" count="0" type="stmt"/>
+        <line num="36" count="0" type="stmt"/>
+        <line num="37" count="0" type="stmt"/>
+        <line num="38" count="0" type="stmt"/>
+        <line num="39" count="0" type="stmt"/>
+        <line num="41" count="0" type="cond" truecount="0" falsecount="2"/>
+        <line num="42" count="0" type="stmt"/>
+        <line num="44" count="0" type="stmt"/>
+        <line num="49" count="0" type="cond" truecount="0" falsecount="2"/>
+        <line num="52" count="0" type="stmt"/>
+        <line num="54" count="0" type="cond" truecount="0" falsecount="2"/>
+        <line num="55" count="0" type="stmt"/>
+        <line num="56" count="0" type="stmt"/>
+        <line num="68" count="0" type="stmt"/>
+        <line num="82" count="0" type="stmt"/>
+        <line num="93" count="0" type="stmt"/>
+        <line num="152" count="0" type="stmt"/>
+        <line num="154" count="0" type="stmt"/>
+        <line num="177" count="0" type="cond" truecount="0" falsecount="2"/>
+      </file>
+    </package>
+    <package name="src.services">
+      <metrics statements="33" coveredstatements="13" conditionals="24" coveredconditionals="3" methods="8" coveredmethods="5"/>
+      <file name="analyzerApi.js" path="C:\Users\niksoni\Documents\Case study\github-repository-analyzer\frontend\src\services\analyzerApi.js">
+        <metrics statements="9" coveredstatements="9" conditionals="0" coveredconditionals="0" methods="5" coveredmethods="5"/>
+        <line num="4" count="2" type="stmt"/>
+        <line num="5" count="1" type="stmt"/>
+        <line num="9" count="1" type="stmt"/>
+        <line num="12" count="1" type="stmt"/>
+        <line num="16" count="1" type="stmt"/>
+        <line num="17" count="1" type="stmt"/>
+        <line num="21" count="1" type="stmt"/>
+        <line num="22" count="1" type="stmt"/>
+        <line num="26" count="1" type="stmt"/>
+      </file>
+      <file name="httpClient.js" path="C:\Users\niksoni\Documents\Case study\github-repository-analyzer\frontend\src\services\httpClient.js">
+        <metrics statements="24" coveredstatements="4" conditionals="24" coveredconditionals="3" methods="3" coveredmethods="0"/>
+        <line num="4" count="4" type="cond" truecount="2" falsecount="0"/>
+        <line num="9" count="4" type="stmt"/>
+        <line num="18" count="4" type="stmt"/>
+        <line num="19" count="0" type="stmt"/>
+        <line num="20" count="0" type="cond" truecount="0" falsecount="2"/>
+        <line num="21" count="0" type="stmt"/>
+        <line num="23" count="0" type="cond" truecount="0" falsecount="2"/>
+        <line num="24" count="0" type="stmt"/>
+        <line num="26" count="0" type="stmt"/>
+        <line num="29" count="4" type="stmt"/>
+        <line num="30" count="0" type="stmt"/>
+        <line num="32" count="0" type="stmt"/>
+        <line num="39" count="0" type="cond" truecount="0" falsecount="2"/>
+        <line num="40" count="0" type="stmt"/>
+        <line num="41" count="0" type="cond" truecount="0" falsecount="2"/>
+        <line num="42" count="0" type="cond" truecount="0" falsecount="2"/>
+        <line num="43" count="0" type="cond" truecount="0" falsecount="2"/>
+        <line num="44" count="0" type="cond" truecount="0" falsecount="4"/>
+        <line num="45" count="0" type="stmt"/>
+        <line num="46" count="0" type="stmt"/>
+        <line num="47" count="0" type="cond" truecount="0" falsecount="2"/>
+        <line num="48" count="0" type="stmt"/>
+        <line num="49" count="0" type="stmt"/>
+        <line num="52" count="0" type="stmt"/>
+      </file>
+    </package>
+    <package name="src.utils">
+      <metrics statements="37" coveredstatements="37" conditionals="40" coveredconditionals="40" methods="10" coveredmethods="10"/>
+      <file name="formatters.js" path="C:\Users\niksoni\Documents\Case study\github-repository-analyzer\frontend\src\utils\formatters.js">
+        <metrics statements="24" coveredstatements="24" conditionals="28" coveredconditionals="28" methods="5" coveredmethods="5"/>
+        <line num="2" count="33" type="cond" truecount="2" falsecount="0"/>
+        <line num="3" count="30" type="cond" truecount="2" falsecount="0"/>
+        <line num="4" count="25" type="cond" truecount="2" falsecount="0"/>
+        <line num="5" count="18" type="stmt"/>
+        <line num="9" count="15" type="cond" truecount="2" falsecount="0"/>
+        <line num="10" count="13" type="stmt"/>
+        <line num="11" count="13" type="stmt"/>
+        <line num="12" count="13" type="stmt"/>
+        <line num="13" count="13" type="stmt"/>
+        <line num="14" count="13" type="stmt"/>
+        <line num="15" count="13" type="cond" truecount="2" falsecount="0"/>
+        <line num="16" count="6" type="cond" truecount="2" falsecount="0"/>
+        <line num="17" count="3" type="cond" truecount="2" falsecount="0"/>
+        <line num="18" count="2" type="cond" truecount="2" falsecount="0"/>
+        <line num="19" count="1" type="stmt"/>
+        <line num="23" count="2" type="cond" truecount="2" falsecount="0"/>
+        <line num="24" count="1" type="stmt"/>
+        <line num="32" count="22" type="stmt"/>
+        <line num="33" count="22" type="cond" truecount="2" falsecount="0"/>
+        <line num="34" count="34" type="stmt"/>
+        <line num="35" count="17" type="cond" truecount="4" falsecount="0"/>
+        <line num="36" count="15" type="stmt"/>
+        <line num="37" count="15" type="cond" truecount="4" falsecount="0"/>
+        <line num="38" count="13" type="stmt"/>
+      </file>
+      <file name="scoreHelpers.js" path="C:\Users\niksoni\Documents\Case study\github-repository-analyzer\frontend\src\utils\scoreHelpers.js">
+        <metrics statements="13" coveredstatements="13" conditionals="12" coveredconditionals="12" methods="5" coveredmethods="5"/>
+        <line num="2" count="10" type="stmt"/>
+        <line num="3" count="10" type="cond" truecount="2" falsecount="0"/>
+        <line num="7" count="7" type="cond" truecount="2" falsecount="0"/>
+        <line num="8" count="5" type="cond" truecount="2" falsecount="0"/>
+        <line num="9" count="3" type="cond" truecount="2" falsecount="0"/>
+        <line num="10" count="2" type="cond" truecount="2" falsecount="0"/>
+        <line num="11" count="1" type="stmt"/>
+        <line num="15" count="9" type="stmt"/>
+        <line num="16" count="9" type="cond" truecount="2" falsecount="0"/>
+        <line num="20" count="21" type="stmt"/>
+        <line num="26" count="21" type="stmt"/>
+        <line num="30" count="11" type="stmt"/>
+        <line num="31" count="11" type="stmt"/>
+      </file>
+    </package>
+  </project>
+</coverage>

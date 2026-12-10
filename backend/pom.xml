@@ -198,6 +198,17 @@
                             <goal>check</goal>
                         </goals>
                         <configuration>
+                            <!-- Exclude infrastructure/config classes that require full Spring context
+                                 and external services (Grafana, Netty, Micrometer wiring) to test.
+                                 These are verified by integration tests, not unit tests. -->
+                            <excludes>
+                                <exclude>com/githubanalyzer/config/AppMetrics.class</exclude>
+                                <exclude>com/githubanalyzer/config/MetricsConfig.class</exclude>
+                                <exclude>com/githubanalyzer/config/WebClientConfig.class</exclude>
+                                <exclude>com/githubanalyzer/service/github/impl/SpringWebClientGitHubApiClient.class</exclude>
+                                <exclude>com/githubanalyzer/service/github/impl/SpringWebClientGitHubApiClient$*.class</exclude>
+                                <exclude>com/githubanalyzer/GithubAnalyzerApplication.class</exclude>
+                            </excludes>
                             <rules>
                                 <rule>
                                     <element>BUNDLE</element>

@@ -63,10 +63,10 @@ public class AnalyzerController {
     @Operation(summary = "Compare two GitHub repositories")
     @GetMapping("/compare")
     public ResponseEntity<ComparisonResponse> compare(
-            @RequestParam @NotBlank String ownerA,
-            @RequestParam @NotBlank String repoA,
-            @RequestParam @NotBlank String ownerB,
-            @RequestParam @NotBlank String repoB,
+            @RequestParam @NotBlank @Pattern(regexp = GITHUB_NAME_PATTERN, message = INVALID_NAME_MSG) String ownerA,
+            @RequestParam @NotBlank @Pattern(regexp = GITHUB_NAME_PATTERN, message = INVALID_NAME_MSG) String repoA,
+            @RequestParam @NotBlank @Pattern(regexp = GITHUB_NAME_PATTERN, message = INVALID_NAME_MSG) String ownerB,
+            @RequestParam @NotBlank @Pattern(regexp = GITHUB_NAME_PATTERN, message = INVALID_NAME_MSG) String repoB,
             @RequestHeader(value = "X-Offline-Mode", defaultValue = "false") boolean offlineMode) {
 
         long startTime = System.currentTimeMillis();

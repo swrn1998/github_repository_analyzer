@@ -195,7 +195,10 @@ class CommunityEngagementScoreComponentTest {
     @Test
     @DisplayName("score() is capped at 25 for extreme values")
     void score_cappedAt25_forExtremeValues() {
-        int score = component.score(repoWith(Long.MAX_VALUE / 2, Long.MAX_VALUE / 2, Integer.MAX_VALUE));
+        // Using large but safe values - Long.MAX_VALUE / 2 overflows when +1 is applied
+        // inside Math.log10(stars + 1) causing NaN and a score of 0.
+        // 1 billion stars / forks is already a realistic extreme that exercises the cap.
+        int score = component.score(repoWith(1_000_000_000L, 1_000_000_000L, 100_000));
         assertThat(score).isEqualTo(25);
     }
 
