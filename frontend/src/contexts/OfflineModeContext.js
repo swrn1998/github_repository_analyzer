@@ -4,12 +4,13 @@ const OfflineModeContext = createContext(null);
 
 export function OfflineModeProvider({ children }) {
   const [isOffline, setIsOffline] = useState(
-    () => sessionStorage.getItem('offlineMode') === 'true'
+    () => localStorage.getItem('offlineMode') === 'true'
   );
 
   const setOffline = useCallback((value) => {
     setIsOffline(value);
-    sessionStorage.setItem('offlineMode', String(value));
+    localStorage.setItem('offlineMode', String(value));
+    console.info(`[Offline Mode] ${value ? 'ENABLED' : 'DISABLED'} - Data will be served from ${value ? 'frontend cache' : 'backend API'}`);
   }, []);
 
   const toggleOffline = useCallback(() => {

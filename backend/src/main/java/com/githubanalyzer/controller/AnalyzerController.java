@@ -43,15 +43,12 @@ public class AnalyzerController {
             @Pattern(regexp = GITHUB_NAME_PATTERN, message = INVALID_NAME_MSG) String owner,
 
             @RequestParam @NotBlank(message = "repo must not be blank")
-            @Pattern(regexp = GITHUB_NAME_PATTERN, message = INVALID_NAME_MSG) String repo,
-
-            // X-Offline-Mode header lets the frontend toggle demo/cache-only mode without changing the URL
-            @RequestHeader(value = "X-Offline-Mode", defaultValue = "false") boolean offlineMode) {
+            @Pattern(regexp = GITHUB_NAME_PATTERN, message = INVALID_NAME_MSG) String repo) {
 
         long startTime = System.currentTimeMillis();
-        log.info(">>> REQUEST START  GET /api/analyze | owner={} repo={} offline={}", owner, repo, offlineMode);
+        log.info(">>> REQUEST START  GET /api/analyze | owner={} repo={}", owner, repo);
 
-        AnalysisResponse result = analyzerService.analyze(new AnalysisRequest(owner, repo, offlineMode));
+        AnalysisResponse result = analyzerService.analyze(new AnalysisRequest(owner, repo));
 
         long elapsed = System.currentTimeMillis() - startTime;
         log.info("<<< REQUEST END    GET /api/analyze | owner={} repo={} source={} elapsed={}ms",
@@ -66,16 +63,15 @@ public class AnalyzerController {
             @RequestParam @NotBlank @Pattern(regexp = GITHUB_NAME_PATTERN, message = INVALID_NAME_MSG) String ownerA,
             @RequestParam @NotBlank @Pattern(regexp = GITHUB_NAME_PATTERN, message = INVALID_NAME_MSG) String repoA,
             @RequestParam @NotBlank @Pattern(regexp = GITHUB_NAME_PATTERN, message = INVALID_NAME_MSG) String ownerB,
-            @RequestParam @NotBlank @Pattern(regexp = GITHUB_NAME_PATTERN, message = INVALID_NAME_MSG) String repoB,
-            @RequestHeader(value = "X-Offline-Mode", defaultValue = "false") boolean offlineMode) {
+            @RequestParam @NotBlank @Pattern(regexp = GITHUB_NAME_PATTERN, message = INVALID_NAME_MSG) String repoB) {
 
         long startTime = System.currentTimeMillis();
-        log.info(">>> REQUEST START  GET /api/compare | repoA={}/{} repoB={}/{} offline={}",
-                ownerA, repoA, ownerB, repoB, offlineMode);
+        log.info(">>> REQUEST START  GET /api/compare | repoA={}/{} repoB={}/{}",
+                ownerA, repoA, ownerB, repoB);
 
         ComparisonResponse result = analyzerService.compare(
-                new AnalysisRequest(ownerA, repoA, offlineMode),
-                new AnalysisRequest(ownerB, repoB, offlineMode)
+                new AnalysisRequest(ownerA, repoA),
+                new AnalysisRequest(ownerB, repoB)
         );
 
         long elapsed = System.currentTimeMillis() - startTime;

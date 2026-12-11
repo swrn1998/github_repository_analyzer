@@ -16,10 +16,8 @@ const httpClient = axios.create({
 });
 
 httpClient.interceptors.request.use((config) => {
-  const isOffline = sessionStorage.getItem('offlineMode') === 'true';
-  if (isOffline) {
-    config.headers['X-Offline-Mode'] = 'true';
-  }
+  // Note: Offline mode is now handled at the API layer (analyzerApi.js)
+  // No HTTP calls are made when offline mode is enabled
   if (process.env.NODE_ENV === 'development') {
     console.debug(`[API] ${config.method?.toUpperCase()} ${config.url}`, config.params);
   }

@@ -105,7 +105,7 @@ class AnalyzerServiceImplTest {
         AnalysisResponse cached = buildResponse("owner", "repo", DataSource.CACHE);
         when(cacheService.get("owner:repo")).thenReturn(Optional.of(cached));
 
-        AnalysisResponse result = service.analyze(new AnalysisRequest("owner", "repo", false));
+        AnalysisResponse result = service.analyze(new AnalysisRequest("owner", "repo"));
 
         assertThat(result.getSource()).isEqualTo(DataSource.CACHE);
         verify(githubClient, never()).fetchRepoDetails(any(), any());
@@ -119,7 +119,7 @@ class AnalyzerServiceImplTest {
         when(githubClient.fetchRepoDetails("owner", "repo")).thenReturn(repoDTO);
         when(githubClient.fetchSupportingDataParallel("owner", "repo")).thenReturn(emptySupporting);
 
-        AnalysisResponse result = service.analyze(new AnalysisRequest("owner", "repo", false));
+        AnalysisResponse result = service.analyze(new AnalysisRequest("owner", "repo"));
 
         assertThat(result.getSource()).isEqualTo(DataSource.LIVE);
         assertThat(result.getOwner()).isEqualTo("owner");
@@ -134,7 +134,7 @@ class AnalyzerServiceImplTest {
         when(githubClient.fetchRepoDetails(any(), any()))
                 .thenThrow(new RepoNotFoundException("owner", "gone"));
 
-        assertThatThrownBy(() -> service.analyze(new AnalysisRequest("owner", "gone", false)))
+        assertThatThrownBy(() -> service.analyze(new AnalysisRequest("owner", "gone")))
                 .isInstanceOf(RepoNotFoundException.class);
 
         verify(appMetrics).recordGitHubApiFailure();
@@ -150,7 +150,7 @@ class AnalyzerServiceImplTest {
         when(githubClient.fetchRepoDetails(any(), any()))
                 .thenThrow(new RateLimitExceededException(9999L));
 
-        AnalysisResponse result = service.analyze(new AnalysisRequest("owner", "repo", false));
+        AnalysisResponse result = service.analyze(new AnalysisRequest("owner", "repo"));
 
         assertThat(result.getSource()).isEqualTo(DataSource.STALE);
         assertThat(result.getNotice()).isNotBlank();
@@ -166,7 +166,7 @@ class AnalyzerServiceImplTest {
         when(githubClient.fetchRepoDetails(any(), any()))
                 .thenThrow(new GitHubApiException("GitHub down", 503, null));
 
-        AnalysisResponse result = service.analyze(new AnalysisRequest("owner", "repo", false));
+        AnalysisResponse result = service.analyze(new AnalysisRequest("owner", "repo"));
 
         assertThat(result.getSource()).isEqualTo(DataSource.STALE);
     }
@@ -180,50 +180,8 @@ class AnalyzerServiceImplTest {
         when(githubClient.fetchRepoDetails(any(), any()))
                 .thenThrow(new GitHubApiException("GitHub down", 503, null));
 
-        assertThatThrownBy(() -> service.analyze(new AnalysisRequest("owner", "repo", false)))
+        assertThatThrownBy(() -> service.analyze(new AnalysisRequest("owner", "repo")))
                 .isInstanceOf(GitHubApiException.class);
-    }
-
-    // ── Offline mode: cache hit ──────────────────────────────────────────────
-
-    @Test
-    void analyze_offline_returnsCacheHit_withoutCallingGitHub() {
-        AnalysisResponse cached = buildResponse("owner", "repo", DataSource.CACHE);
-        when(cacheService.get(any())).thenReturn(Optional.of(cached));
-
-        AnalysisResponse result = service.analyze(new AnalysisRequest("owner", "repo", true));
-
-        assertThat(result.getSource()).isEqualTo(DataSource.CACHE);
-        verify(githubClient, never()).fetchRepoDetails(any(), any());
-    }
-
-    // ── Offline mode: stale fallback ─────────────────────────────────────────
-
-    @Test
-    void analyze_offline_returnsStale_whenNoCacheFreshEntry() {
-        AnalysisResponse stale = buildResponse("owner", "repo", DataSource.STALE);
-        when(cacheService.get(any())).thenReturn(Optional.empty());
-        when(cacheService.getStale(any())).thenReturn(Optional.of(stale));
-
-        AnalysisResponse result = service.analyze(new AnalysisRequest("owner", "repo", true));
-
-        assertThat(result.getSource()).isEqualTo(DataSource.STALE);
-        verify(githubClient, never()).fetchRepoDetails(any(), any());
-    }
-
-    // ── Offline mode: mock fallback ──────────────────────────────────────────
-
-    @Test
-    void analyze_offline_returnsMock_whenNoCacheAtAll() {
-        AnalysisResponse mockData = buildResponse("owner", "repo", DataSource.MOCK);
-        when(cacheService.get(any())).thenReturn(Optional.empty());
-        when(cacheService.getStale(any())).thenReturn(Optional.empty());
-        when(mockProvider.getMockData("owner", "repo")).thenReturn(mockData);
-
-        AnalysisResponse result = service.analyze(new AnalysisRequest("owner", "repo", true));
-
-        assertThat(result.getSource()).isEqualTo(DataSource.MOCK);
-        verify(githubClient, never()).fetchRepoDetails(any(), any());
     }
 
     // ── Compare ──────────────────────────────────────────────────────────────
@@ -235,8 +193,8 @@ class AnalyzerServiceImplTest {
         when(githubClient.fetchSupportingDataParallel(any(), any())).thenReturn(emptySupporting);
 
         ComparisonResponse result = service.compare(
-                new AnalysisRequest("ownerA", "repoA", false),
-                new AnalysisRequest("ownerB", "repoB", false));
+                new AnalysisRequest("ownerA", "repoA"),
+                new AnalysisRequest("ownerB", "repoB"));
 
         assertThat(result.getRepoA().getOwner()).isEqualTo("ownerA");
         assertThat(result.getRepoB().getOwner()).isEqualTo("ownerB");
@@ -258,7 +216,7 @@ class AnalyzerServiceImplTest {
                 Alert.of(AlertType.SECURITY_VULNERABILITIES, "security", Severity.CRITICAL)
         ));
 
-        service.analyze(new AnalysisRequest("owner", "repo", false));
+        service.analyze(new AnalysisRequest("owner", "repo"));
 
         verify(appMetrics).recordInactiveRepoAlert();
         verify(appMetrics).recordHighIssueBacklogAlert();
@@ -277,7 +235,7 @@ class AnalyzerServiceImplTest {
                 .when(trendsService).recordSnapshot(any(), any(), any());
 
         // should not throw even though trend recording failed
-        AnalysisResponse result = service.analyze(new AnalysisRequest("owner", "repo", false));
+        AnalysisResponse result = service.analyze(new AnalysisRequest("owner", "repo"));
         assertThat(result).isNotNull();
     }
 

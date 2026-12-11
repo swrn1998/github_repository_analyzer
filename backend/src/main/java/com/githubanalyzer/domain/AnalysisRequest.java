@@ -24,16 +24,13 @@ public class AnalysisRequest {
     @Pattern(regexp = GITHUB_NAME_PATTERN, message = INVALID_NAME_MSG)
     private String repo;
 
-    private boolean offlineMode;
-
     // ── Constructors ─────────────────────────────────────────────────────────
 
     public AnalysisRequest() {}
 
-    public AnalysisRequest(String owner, String repo, boolean offlineMode) {
+    public AnalysisRequest(String owner, String repo) {
         this.owner = owner;
         this.repo = repo;
-        this.offlineMode = offlineMode;
     }
 
     // ── Derived ──────────────────────────────────────────────────────────────
@@ -61,12 +58,8 @@ public class AnalysisRequest {
     public String getRepo() { return repo; }
     public void setRepo(String repo) { this.repo = repo; }
 
-    public boolean isOfflineMode() { return offlineMode; }
-    public void setOfflineMode(boolean offlineMode) { this.offlineMode = offlineMode; }
-
     @Override
     public String toString() {
-        return "AnalysisRequest{owner='" + owner + "', repo='" + repo
-                + "', offline=" + offlineMode + "}";
+        return "AnalysisRequest{owner='" + owner + "', repo='" + repo + "'}";
     }
 }

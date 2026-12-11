@@ -75,19 +75,7 @@ public class AnalyzerServiceImpl implements AnalyzerService {
         String repo = request.getRepo();
         String cacheKey = request.getCacheKey();
 
-        log.info("[ANALYZE] Started for {}/{} | offline={}", owner, repo, request.isOfflineMode());
-
-        // Offline mode: never call the network — serve cache, stale, or mock only
-        // This implements Option A (Resilience): explicit degradation strategy
-        if (request.isOfflineMode()) {
-            Optional<AnalysisResponse> cached = cacheService.get(cacheKey);
-            if (cached.isPresent()) {
-                log.info("[ANALYZE] Offline cache hit for {}/{} | source=CACHE", owner, repo);
-                return withCacheMetadata(cached.get(), DataSource.CACHE, cached.get().getCachedAt());
-            }
-            log.info("[ANALYZE] Offline no cache for {}/{} | falling back to stale/mock", owner, repo);
-            return getOfflineFallback(owner, repo, cacheKey);
-        }
+        log.info("[ANALYZE] Started for {}/{}", owner, repo);
 
         // Online: check cache first to avoid unnecessary GitHub API calls
         // 12-Factor IV (Backing services): cache is treated as an attached resource
@@ -271,26 +259,7 @@ public class AnalyzerServiceImpl implements AnalyzerService {
                 .build();
     }
 
-    // Resilience (Option A) - degradation chain for offline mode:
-    // fresh cache (CACHE) -> expired cache (STALE) -> demo data (MOCK)
-    private AnalysisResponse getOfflineFallback(String owner, String repo, String cacheKey) {
-        Optional<AnalysisResponse> stale = cacheService.getStale(cacheKey);
-        if (stale.isPresent()) {
-            log.info("[FALLBACK] Offline stale cache served for {}/{} | source=STALE", owner, repo);
-            appMetrics.recordStaleAnalysis();
-            return withNotice(
-                    withCacheMetadata(stale.get(), DataSource.STALE, stale.get().getCachedAt()),
-                    "You are in offline mode. Showing previously cached data for this repository.");
-        }
-        // Null Object pattern: mockProvider always returns a valid response, never throws
-        log.info("[FALLBACK] Offline no cache for {}/{} | source=MOCK", owner, repo);
-        appMetrics.recordMockAnalysis();
-        return withNotice(
-                mockProvider.getMockData(owner, repo),
-                "No saved data for " + owner + "/" + repo + " in offline mode. Showing demo data.");
-    }
-
-    // Resilience (Option A) - online failure degradation:
+    // Resilience (Option A) - degradation chain for online API failures:
     // stale cache only (no mock data online - fabricated numbers must not appear in live mode)
     private AnalysisResponse getStaleFallback(String owner, String repo, String cacheKey) {
         Optional<AnalysisResponse> stale = cacheService.getStale(cacheKey);

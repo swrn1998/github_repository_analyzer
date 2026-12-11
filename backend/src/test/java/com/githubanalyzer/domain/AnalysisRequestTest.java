@@ -10,31 +10,19 @@ class AnalysisRequestTest {
 
     @Test
     void getCacheKey_returnsLowercaseOwnerColonRepo() {
-        AnalysisRequest req = new AnalysisRequest("Facebook", "React", false);
+        AnalysisRequest req = new AnalysisRequest("Facebook", "React");
         assertThat(req.getCacheKey()).isEqualTo("facebook:react");
     }
 
     @Test
     void getFullName_returnsOwnerSlashRepo() {
-        AnalysisRequest req = new AnalysisRequest("microsoft", "vscode", false);
+        AnalysisRequest req = new AnalysisRequest("microsoft", "vscode");
         assertThat(req.getFullName()).isEqualTo("microsoft/vscode");
     }
 
     @Test
-    void offlineModeIsFalseByDefault() {
-        AnalysisRequest req = new AnalysisRequest("owner", "repo", false);
-        assertThat(req.isOfflineMode()).isFalse();
-    }
-
-    @Test
-    void offlineModeCanBeSetToTrue() {
-        AnalysisRequest req = new AnalysisRequest("owner", "repo", true);
-        assertThat(req.isOfflineMode()).isTrue();
-    }
-
-    @Test
     void cacheKeyIsCaseInsensitive_mixedCaseInputProducesLowerCase() {
-        AnalysisRequest req = new AnalysisRequest("TORVALDS", "LINUX", false);
+        AnalysisRequest req = new AnalysisRequest("TORVALDS", "LINUX");
         assertThat(req.getCacheKey()).isEqualTo("torvalds:linux");
     }
 
@@ -43,10 +31,8 @@ class AnalysisRequestTest {
         AnalysisRequest req = new AnalysisRequest();
         req.setOwner("owner");
         req.setRepo("repo");
-        req.setOfflineMode(true);
 
         assertThat(req.getOwner()).isEqualTo("owner");
         assertThat(req.getRepo()).isEqualTo("repo");
-        assertThat(req.isOfflineMode()).isTrue();
     }
 }

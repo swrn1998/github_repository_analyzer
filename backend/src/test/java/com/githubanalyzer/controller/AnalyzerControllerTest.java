@@ -236,16 +236,6 @@ class AnalyzerControllerTest {
                     "vscode".equals(req.getRepo())
             ));
         }
-
-        @Test
-        @DisplayName("passes offlineMode=false to service when header is absent")
-        void passesOfflineModeFalse_whenHeaderAbsent() throws Exception {
-            when(analyzerService.analyze(any())).thenReturn(liveResponse);
-
-            perform("/api/analyze?owner=facebook&repo=react");
-
-            verify(analyzerService).analyze(argThat(req -> !req.isOfflineMode()));
-        }
     }
 
     // ════════════════════════════════════════════════════════════════════════
@@ -393,93 +383,6 @@ class AnalyzerControllerTest {
     // ════════════════════════════════════════════════════════════════════════
     // GET /api/analyze — Offline mode header
     // ════════════════════════════════════════════════════════════════════════
-
-    @Nested
-    @DisplayName("GET /api/analyze — X-Offline-Mode header")
-    class OfflineModeHeader {
-
-        @Test
-        @DisplayName("passes offlineMode=true to service when X-Offline-Mode: true header is set")
-        void passesOfflineModeTrue_whenHeaderIsTrue() throws Exception {
-            when(analyzerService.analyze(any())).thenReturn(mockResponse);
-
-            mockMvc.perform(get("/api/analyze")
-                            .param("owner", "facebook")
-                            .param("repo", "react")
-                            .header("X-Offline-Mode", "true"))
-                    .andExpect(status().isOk());
-
-            verify(analyzerService).analyze(argThat(req -> req.isOfflineMode()));
-        }
-
-        @Test
-        @DisplayName("passes offlineMode=false to service when X-Offline-Mode: false is set explicitly")
-        void passesOfflineModeFalse_whenHeaderIsFalse() throws Exception {
-            when(analyzerService.analyze(any())).thenReturn(liveResponse);
-
-            mockMvc.perform(get("/api/analyze")
-                            .param("owner", "facebook")
-                            .param("repo", "react")
-                            .header("X-Offline-Mode", "false"))
-                    .andExpect(status().isOk());
-
-            verify(analyzerService).analyze(argThat(req -> !req.isOfflineMode()));
-        }
-
-        @Test
-        @DisplayName("defaults to offlineMode=false when X-Offline-Mode header is absent")
-        void defaultsToFalse_whenHeaderAbsent() throws Exception {
-            when(analyzerService.analyze(any())).thenReturn(liveResponse);
-
-            mockMvc.perform(get("/api/analyze")
-                            .param("owner", "facebook")
-                            .param("repo", "react"))
-                    .andExpect(status().isOk());
-
-            verify(analyzerService).analyze(argThat(req -> !req.isOfflineMode()));
-        }
-
-        @Test
-        @DisplayName("returns source=MOCK in body when offline mode returns mock data")
-        void responseBody_showsMockSource_whenOffline() throws Exception {
-            when(analyzerService.analyze(any())).thenReturn(mockResponse);
-
-            mockMvc.perform(get("/api/analyze")
-                            .param("owner", "facebook")
-                            .param("repo", "react")
-                            .header("X-Offline-Mode", "true"))
-                    .andExpect(status().isOk())
-                    .andExpect(jsonPath("$.source").value("MOCK"));
-        }
-
-        @Test
-        @DisplayName("returns source=STALE in body when API failed and stale cache is served")
-        void responseBody_showsStaleSource_whenApiUnavailable() throws Exception {
-            when(analyzerService.analyze(any())).thenReturn(staleResponse);
-
-            perform("/api/analyze?owner=facebook&repo=react")
-                    .andExpect(status().isOk())
-                    .andExpect(jsonPath("$.source").value("STALE"));
-        }
-
-        @Test
-        @DisplayName("returns cachedAt field when source is STALE")
-        void responseBody_containsCachedAt_whenStale() throws Exception {
-            when(analyzerService.analyze(any())).thenReturn(staleResponse);
-
-            perform("/api/analyze?owner=facebook&repo=react")
-                    .andExpect(jsonPath("$.cachedAt").value(notNullValue()));
-        }
-
-        @Test
-        @DisplayName("cachedAt is null in body when source is LIVE")
-        void responseBody_cachedAtIsNull_whenLive() throws Exception {
-            when(analyzerService.analyze(any())).thenReturn(liveResponse);
-
-            perform("/api/analyze?owner=facebook&repo=react")
-                    .andExpect(jsonPath("$.cachedAt").doesNotExist());
-        }
-    }
 
     // ════════════════════════════════════════════════════════════════════════
     // GET /api/analyze — Exception → HTTP status mapping
@@ -831,23 +734,6 @@ class AnalyzerControllerTest {
             verify(analyzerService).compare(
                     argThat(req -> "facebook".equals(req.getOwner()) && "react".equals(req.getRepo())),
                     argThat(req -> "vuejs".equals(req.getOwner()) && "vue".equals(req.getRepo()))
-            );
-        }
-
-        @Test
-        @DisplayName("passes offlineMode=true to both requests when header is set")
-        void passesOfflineMode_toBothRequests() throws Exception {
-            when(analyzerService.compare(any(), any())).thenReturn(buildComparisonResponse());
-
-            mockMvc.perform(get("/api/compare")
-                            .param("ownerA", "facebook").param("repoA", "react")
-                            .param("ownerB", "vuejs").param("repoB", "vue")
-                            .header("X-Offline-Mode", "true"))
-                    .andExpect(status().isOk());
-
-            verify(analyzerService).compare(
-                    argThat(req -> req.isOfflineMode()),
-                    argThat(req -> req.isOfflineMode())
             );
         }
 
