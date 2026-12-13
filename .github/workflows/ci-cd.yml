@@ -53,7 +53,8 @@ jobs:
           push: true
           no-cache: true
           build-args: |
-            REACT_APP_API_BASE_URL=https://github-analyzer-api-niksoni.azurewebsites.net/api
+            REACT_APP_API_BASE_URL=https://apim-github-analyzer-niksoni.azure-api.net/api
+            REACT_APP_APIM_SUBSCRIPTION_KEY=${{ secrets.APIM_SUBSCRIPTION_KEY }}
           tags: |
             ${{ env.ACR_LOGIN_SERVER }}/gh-analyzer-ui:latest
             ${{ env.ACR_LOGIN_SERVER }}/gh-analyzer-ui:${{ github.sha }}

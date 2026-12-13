@@ -12,6 +12,10 @@ const httpClient = axios.create({
   headers: {
     'Content-Type': 'application/json',
     Accept: 'application/json',
+    // Azure APIM subscription key (only added if environment variable exists)
+    ...(process.env.REACT_APP_APIM_SUBSCRIPTION_KEY && {
+      'Ocp-Apim-Subscription-Key': process.env.REACT_APP_APIM_SUBSCRIPTION_KEY,
+    }),
   },
 });
 

@@ -1,715 +1,142 @@
-<mxfile host="app.diagrams.net" pages="4">
-  <diagram name="🟢 SD-01: Happy Path (Cache Miss)" id="sequence-1">
-    <mxGraphModel dx="1178" dy="648" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" background="#F5F5F5" math="0" shadow="1">
-      <root>
-        <mxCell id="0" />
-        <mxCell id="1" parent="0" />
-        
-        <!-- Title Banner -->
-        <mxCell id="title-banner-1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;fontSize=14;align=center;" value="🟢 Scenario 1: Analyze Repository - Happy Path (Cache Miss → GitHub API → Cache Store)" vertex="1">
-          <mxGeometry height="40" width="1520" x="40" y="10" as="geometry" />
-        </mxCell>
-        
-        <!-- Actors and Lifelines -->
-        <mxCell id="user" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;" value="👤 User" vertex="1">
-          <mxGeometry height="60" width="30" x="70" y="80" as="geometry" />
-        </mxCell>
-        
-        <mxCell id="ui" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;fontStyle=1;" value="🖥️ React UI&lt;br&gt;(Frontend)" vertex="1">
-          <mxGeometry height="1050" width="110" x="150" y="80" as="geometry" />
-        </mxCell>
-        
-        <mxCell id="ctrl" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;fontStyle=1;" value="🎯 Controller&lt;br&gt;(Spring Boot)" vertex="1">
-          <mxGeometry height="1050" width="130" x="300" y="80" as="geometry" />
-        </mxCell>
-        
-        <mxCell id="service" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;fontStyle=1;" value="⚙️ AnalyzerService&lt;br&gt;(Business Logic)" vertex="1">
-          <mxGeometry height="1050" width="140" x="470" y="80" as="geometry" />
-        </mxCell>
-        
-        <mxCell id="cache" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=2;fontStyle=1;" value="🗄️ CacheService&lt;br&gt;(In-Memory)" vertex="1">
-          <mxGeometry height="1050" width="120" x="650" y="80" as="geometry" />
-        </mxCell>
-        
-        <mxCell id="ghclient" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#e1d5e7;strokeColor=#9673a6;strokeWidth=2;fontStyle=1;" value="🔌 GitHubApiClient&lt;br&gt;(HTTP Client)" vertex="1">
-          <mxGeometry height="1050" width="140" x="810" y="80" as="geometry" />
-        </mxCell>
-        
-        <mxCell id="github" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;fontStyle=1;" value="🐙 GitHub API&lt;br&gt;(External)" vertex="1">
-          <mxGeometry height="1050" width="110" x="990" y="80" as="geometry" />
-        </mxCell>
-        
-        <mxCell id="score" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;fontStyle=1;" value="🎯 ScoreCalculator" vertex="1">
-          <mxGeometry height="1050" width="130" x="1140" y="80" as="geometry" />
-        </mxCell>
-        
-        <mxCell id="alert" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;fontStyle=1;" value="⚠️ AlertEngine" vertex="1">
-          <mxGeometry height="1050" width="110" x="1310" y="80" as="geometry" />
-        </mxCell>
-        
-        <!-- Messages with proper Y spacing (40px between each) -->
-        <mxCell id="msg1" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#6c8ebf;rounded=1;" value="1️⃣ Enter facebook/react">
-          <mxGeometry relative="1" width="80" as="geometry">
-            <mxPoint x="85" y="180" as="sourcePoint" />
-            <mxPoint x="205" y="180" as="targetPoint" />
-            <mxPoint y="-10" as="offset" />
-          </mxGeometry>
-        </mxCell>
-        
-        <mxCell id="msg2" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#6c8ebf;rounded=1;" value="2️⃣ GET /api/analyze?owner=facebook&amp;repo=react">
-          <mxGeometry relative="1" width="80" as="geometry">
-            <mxPoint x="205" y="220" as="sourcePoint" />
-            <mxPoint x="365" y="220" as="targetPoint" />
-            <mxPoint y="-10" as="offset" />
-          </mxGeometry>
-        </mxCell>
-        
-        <mxCell id="msg3" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#d6b656;rounded=1;" value="3️⃣ analyze(request)">
-          <mxGeometry relative="1" width="80" as="geometry">
-            <mxPoint x="365" y="260" as="sourcePoint" />
-            <mxPoint x="540" y="260" as="targetPoint" />
-            <mxPoint y="-10" as="offset" />
-          </mxGeometry>
-        </mxCell>
-        
-        <mxCell id="msg4" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#b85450;rounded=1;" value="4️⃣ get(&quot;facebook:react&quot;)">
-          <mxGeometry relative="1" width="80" as="geometry">
-            <mxPoint x="540" y="300" as="sourcePoint" />
-            <mxPoint x="710" y="300" as="targetPoint" />
-            <mxPoint y="-10" as="offset" />
-          </mxGeometry>
-        </mxCell>
-        
-        <mxCell id="msg5" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#b85450;rounded=1;" value="❌ MISS (not in cache)">
-          <mxGeometry relative="1" width="80" as="geometry">
-            <mxPoint x="710" y="340" as="sourcePoint" />
-            <mxPoint x="540" y="340" as="targetPoint" />
-            <mxPoint y="-10" as="offset" />
-          </mxGeometry>
-        </mxCell>
-        
-        <mxCell id="note1" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=14;verticalAlign=top;align=left;spacing=10;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=2;" value="📝 Cache Miss&#xa;Data not in cache, must fetch from GitHub API" vertex="1">
-          <mxGeometry height="70" width="220" x="820" y="280" as="geometry" />
-        </mxCell>
-        
-        <mxCell id="msg6" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#9673a6;rounded=1;" value="5️⃣ fetchSupportingDataParallel()">
-          <mxGeometry relative="1" width="80" as="geometry">
-            <mxPoint x="540" y="380" as="sourcePoint" />
-            <mxPoint x="880" y="380" as="targetPoint" />
-            <mxPoint y="-10" as="offset" />
-          </mxGeometry>
-        </mxCell>
-        
-        <mxCell id="msg7" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#82b366;rounded=1;" value="6️⃣ GET /repos/facebook/react">
-          <mxGeometry relative="1" width="80" as="geometry">
-            <mxPoint x="880" y="420" as="sourcePoint" />
-            <mxPoint x="1045" y="420" as="targetPoint" />
-            <mxPoint y="-10" as="offset" />
-          </mxGeometry>
-        </mxCell>
-        
-        <mxCell id="msg8" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#82b366;rounded=1;" value="✅ RepoDetails JSON">
-          <mxGeometry relative="1" width="80" as="geometry">
-            <mxPoint x="1045" y="460" as="sourcePoint" />
-            <mxPoint x="880" y="460" as="targetPoint" />
-            <mxPoint y="-10" as="offset" />
-          </mxGeometry>
-        </mxCell>
-        
-        <mxCell id="note2" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=14;verticalAlign=top;align=left;spacing=10;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=2;" value="⚡ Parallel Calls&#xa;4 GitHub endpoints called simultaneously:&#xa;• /repos/{owner}/{repo}&#xa;• /repos/{owner}/{repo}/contributors&#xa;• /repos/{owner}/{repo}/languages&#xa;• /repos/{owner}/{repo}/commits" vertex="1">
-          <mxGeometry height="140" width="280" x="1140" y="420" as="geometry" />
-        </mxCell>
-        
-        <mxCell id="msg9" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#9673a6;rounded=1;" value="✅ SupportingData (all 4 endpoints)">
-          <mxGeometry relative="1" width="80" as="geometry">
-            <mxPoint x="880" y="520" as="sourcePoint" />
-            <mxPoint x="540" y="520" as="targetPoint" />
-            <mxPoint y="-10" as="offset" />
-          </mxGeometry>
-        </mxCell>
-        
-        <mxCell id="msg10" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#d6b656;rounded=1;" value="7️⃣ calculate(repoData)">
-          <mxGeometry relative="1" width="80" as="geometry">
-            <mxPoint x="540" y="580" as="sourcePoint" />
-            <mxPoint x="1205" y="580" as="targetPoint" />
-            <mxPoint y="-10" as="offset" />
-          </mxGeometry>
-        </mxCell>
-        
-        <mxCell id="msg11" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#d6b656;rounded=1;" value="✅ HealthScore (score=88, grade=B)">
-          <mxGeometry relative="1" width="80" as="geometry">
-            <mxPoint x="1205" y="620" as="sourcePoint" />
-            <mxPoint x="540" y="620" as="targetPoint" />
-            <mxPoint y="-10" as="offset" />
-          </mxGeometry>
-        </mxCell>
-        
-        <mxCell id="msg12" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#d6b656;rounded=1;" value="8️⃣ evaluate(repoData)">
-          <mxGeometry relative="1" width="80" as="geometry">
-            <mxPoint x="540" y="680" as="sourcePoint" />
-            <mxPoint x="1365" y="680" as="targetPoint" />
-            <mxPoint y="-10" as="offset" />
-          </mxGeometry>
-        </mxCell>
-        
-        <mxCell id="msg13" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#d6b656;rounded=1;" value="✅ List&lt;Alert&gt; (2 alerts)">
-          <mxGeometry relative="1" width="80" as="geometry">
-            <mxPoint x="1365" y="720" as="sourcePoint" />
-            <mxPoint x="540" y="720" as="targetPoint" />
-            <mxPoint y="-10" as="offset" />
-          </mxGeometry>
-        </mxCell>
-        
-        <mxCell id="msg14" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#b85450;rounded=1;" value="9️⃣ put(&quot;facebook:react&quot;, response, TTL=10min)">
-          <mxGeometry relative="1" width="80" as="geometry">
-            <mxPoint x="540" y="780" as="sourcePoint" />
-            <mxPoint x="710" y="780" as="targetPoint" />
-            <mxPoint y="-10" as="offset" />
-          </mxGeometry>
-        </mxCell>
-        
-        <mxCell id="note3" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=14;verticalAlign=top;align=left;spacing=10;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=2;" value="💾 Cache Store&#xa;Response cached for 10 minutes&#xa;Future requests will hit cache" vertex="1">
-          <mxGeometry height="90" width="220" x="820" y="750" as="geometry" />
-        </mxCell>
-        
-        <mxCell id="msg15" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#d6b656;rounded=1;" value="✅ AnalysisResponse">
-          <mxGeometry relative="1" width="80" as="geometry">
-            <mxPoint x="540" y="860" as="sourcePoint" />
-            <mxPoint x="365" y="860" as="targetPoint" />
-            <mxPoint y="-10" as="offset" />
-          </mxGeometry>
-        </mxCell>
-        
-        <mxCell id="msg16" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#6c8ebf;rounded=1;" value="🔟 200 OK {source: &quot;LIVE&quot;, score: 88, ...}">
-          <mxGeometry relative="1" width="80" as="geometry">
-            <mxPoint x="365" y="900" as="sourcePoint" />
-            <mxPoint x="205" y="900" as="targetPoint" />
-            <mxPoint y="-10" as="offset" />
-          </mxGeometry>
-        </mxCell>
-        
-        <mxCell id="msg17" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#6c8ebf;rounded=1;" value="1️⃣1️⃣ Render Dashboard (source=LIVE)">
-          <mxGeometry relative="1" width="80" as="geometry">
-            <mxPoint x="205" y="940" as="sourcePoint" />
-            <mxPoint x="85" y="940" as="targetPoint" />
-            <mxPoint y="-10" as="offset" />
-          </mxGeometry>
-        </mxCell>
-      </root>
-    </mxGraphModel>
-  </diagram>
-  <diagram name="✅ SD-02: Cache Hit (Fast Path)" id="sequence-2">
-    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="650" background="#F5F5F5" shadow="1">
-      <root>
-        <mxCell id="0" />
-        <mxCell id="1" parent="0" />
-        
-        <!-- Title Banner -->
-        <mxCell id="title-banner-2" value="✅ Scenario 2: Cache Hit - No GitHub API Call (Fast Response)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;fontSize=14;align=center;" vertex="1" parent="1">
-          <mxGeometry x="40" y="10" width="1200" height="40" as="geometry" />
-        </mxCell>
-        
-        <!-- Actors -->
-        <mxCell id="user2" value="👤 User" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;" vertex="1" parent="1">
-          <mxGeometry x="70" y="80" width="30" height="60" as="geometry" />
-        </mxCell>
-        
-        <mxCell id="ui2" value="🖥️ React UI" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="150" y="80" width="110" height="500" as="geometry" />
-        </mxCell>
-        
-        <mxCell id="ctrl2" value="🎯 Controller" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="300" y="80" width="130" height="500" as="geometry" />
-        </mxCell>
-        
-        <mxCell id="service2" value="⚙️ AnalyzerService" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="470" y="80" width="140" height="500" as="geometry" />
-        </mxCell>
-        
-        <mxCell id="cache2" value="🗄️ CacheService" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=2;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="650" y="80" width="120" height="500" as="geometry" />
-        </mxCell>
-        
-        <mxCell id="github-crossed" value="🐙 GitHub API&lt;br&gt;❌ NOT CALLED" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#f5f5f5;strokeColor=#666666;strokeWidth=2;fontStyle=1;dashed=1;dashPattern=8 8;" vertex="1" parent="1">
-          <mxGeometry x="810" y="80" width="120" height="500" as="geometry" />
-        </mxCell>
-        
-        <!-- Note Box -->
-        <mxCell id="note-cache-hit" value="⚡ Performance Benefit&#xa;&#xa;• No GitHub API call&#xa;• Response time: &lt;50ms&#xa;• Data from backend JVM heap&#xa;• Fresh (&lt; 10 min old)" style="shape=note;whiteSpace=wrap;html=1;size=14;verticalAlign=top;align=left;spacing=10;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=2;fontSize=11;" vertex="1" parent="1">
-          <mxGeometry x="980" y="200" width="240" height="150" as="geometry" />
-        </mxCell>
-        
-        <!-- Messages with proper spacing -->
-        <mxCell id="m1" value="1️⃣ Enters facebook/react (again)" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#6c8ebf;rounded=1;" edge="1" parent="1">
-          <mxGeometry width="80" relative="1" as="geometry">
-            <mxPoint x="85" y="180" as="sourcePoint" />
-            <mxPoint x="205" y="180" as="targetPoint" />
-            <mxPoint y="-10" as="offset" />
-          </mxGeometry>
-        </mxCell>
-        
-        <mxCell id="m2" value="2️⃣ GET /api/analyze?owner=facebook&amp;repo=react" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#6c8ebf;rounded=1;" edge="1" parent="1">
-          <mxGeometry width="80" relative="1" as="geometry">
-            <mxPoint x="205" y="220" as="sourcePoint" />
-            <mxPoint x="365" y="220" as="targetPoint" />
-            <mxPoint y="-10" as="offset" />
-          </mxGeometry>
-        </mxCell>
-        
-        <mxCell id="m3" value="3️⃣ analyze(request)" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#d6b656;rounded=1;" edge="1" parent="1">
-          <mxGeometry width="80" relative="1" as="geometry">
-            <mxPoint x="365" y="260" as="sourcePoint" />
-            <mxPoint x="540" y="260" as="targetPoint" />
-            <mxPoint y="-10" as="offset" />
-          </mxGeometry>
-        </mxCell>
-        
-        <mxCell id="m4" value="4️⃣ get(&quot;facebook:react&quot;)" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#b85450;rounded=1;" edge="1" parent="1">
-          <mxGeometry width="80" relative="1" as="geometry">
-            <mxPoint x="540" y="300" as="sourcePoint" />
-            <mxPoint x="710" y="300" as="targetPoint" />
-            <mxPoint y="-10" as="offset" />
-          </mxGeometry>
-        </mxCell>
-        
-        <!-- Cache Hit Box -->
-        <mxCell id="cache-hit-box" value="💾 Cache Lookup&#xa;Entry found in ConcurrentHashMap&#xa;TTL check: Not expired" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=2;align=left;verticalAlign=top;spacing=10;" vertex="1" parent="1">
-          <mxGeometry x="650" y="330" width="120" height="80" as="geometry" />
-        </mxCell>
-        
-        <mxCell id="m5" value="✅ HIT - AnalysisResponse&lt;br&gt;{source: &quot;CACHE&quot;, cachedAt: &quot;10:05&quot;}" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#b85450;rounded=1;" edge="1" parent="1">
-          <mxGeometry width="80" relative="1" as="geometry">
-            <mxPoint x="710" y="420" as="sourcePoint" />
-            <mxPoint x="540" y="420" as="targetPoint" />
-            <mxPoint y="-10" as="offset" />
-          </mxGeometry>
-        </mxCell>
-        
-        <mxCell id="m6" value="✅ 200 OK {source: &quot;CACHE&quot;, ...}" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#d6b656;rounded=1;" edge="1" parent="1">
-          <mxGeometry width="80" relative="1" as="geometry">
-            <mxPoint x="540" y="460" as="sourcePoint" />
-            <mxPoint x="365" y="460" as="targetPoint" />
-            <mxPoint y="-10" as="offset" />
-          </mxGeometry>
-        </mxCell>
-        
-        <mxCell id="m7" value="5️⃣ 200 OK {source: &quot;CACHE&quot;}" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#6c8ebf;rounded=1;" edge="1" parent="1">
-          <mxGeometry width="80" relative="1" as="geometry">
-            <mxPoint x="365" y="500" as="sourcePoint" />
-            <mxPoint x="205" y="500" as="targetPoint" />
-            <mxPoint y="-10" as="offset" />
-          </mxGeometry>
-        </mxCell>
-        
-        <mxCell id="m8" value="6️⃣ Dashboard + &quot;Cached 5 min ago&quot; badge" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#6c8ebf;rounded=1;" edge="1" parent="1">
-          <mxGeometry width="80" relative="1" as="geometry">
-            <mxPoint x="205" y="540" as="sourcePoint" />
-            <mxPoint x="85" y="540" as="targetPoint" />
-            <mxPoint y="-10" as="offset" />
-          </mxGeometry>
-        </mxCell>
-      </root>
-    </mxGraphModel>
-  </diagram>
-  <diagram name="⚠️ SD-03: API Failure → Stale Cache" id="sequence-3">
-    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="850" background="#F5F5F5" shadow="1">
-      <root>
-        <mxCell id="0" />
-        <mxCell id="1" parent="0" />
-        
-        <!-- Title Banner -->
-        <mxCell id="title-banner-3" value="⚠️ Scenario 3: GitHub API Down → Stale Cache Fallback (Degradation Strategy)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;fontSize=14;align=center;" vertex="1" parent="1">
-          <mxGeometry x="40" y="10" width="1300" height="40" as="geometry" />
-        </mxCell>
-        
-        <!-- Actors -->
-        <mxCell id="user3" value="👤 User" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;" vertex="1" parent="1">
-          <mxGeometry x="70" y="80" width="30" height="60" as="geometry" />
-        </mxCell>
-        
-        <mxCell id="ui3" value="🖥️ React UI" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="150" y="80" width="110" height="700" as="geometry" />
-        </mxCell>
-        
-        <mxCell id="ctrl3" value="🎯 Controller" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="300" y="80" width="130" height="700" as="geometry" />
-        </mxCell>
-        
-        <mxCell id="service3" value="⚙️ AnalyzerService" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="470" y="80" width="140" height="700" as="geometry" />
-        </mxCell>
-        
-        <mxCell id="cache3" value="🗄️ CacheService" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=2;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="650" y="80" width="120" height="700" as="geometry" />
-        </mxCell>
-        
-        <mxCell id="ghclient3" value="🔌 GitHubApiClient" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#e1d5e7;strokeColor=#9673a6;strokeWidth=2;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="810" y="80" width="140" height="700" as="geometry" />
-        </mxCell>
-        
-        <mxCell id="github3" value="🐙 GitHub API&lt;br&gt;❌ DOWN" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=2;fontStyle=1;dashed=1;dashPattern=8 8;" vertex="1" parent="1">
-          <mxGeometry x="990" y="80" width="120" height="700" as="geometry" />
-        </mxCell>
-        
-        <!-- Degradation Note -->
-        <mxCell id="note-degradation" value="🔄 Degradation Strategy&#xa;&#xa;1. Try fresh cache (&lt;10 min)&#xa;2. Try stale cache (10-70 min) ✅&#xa;3. Try mock data (last resort)&#xa;&#xa;Better to show old data&#xa;than error page!" style="shape=note;whiteSpace=wrap;html=1;size=14;verticalAlign=top;align=left;spacing=10;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=2;fontSize=11;" vertex="1" parent="1">
-          <mxGeometry x="1150" y="280" width="240" height="180" as="geometry" />
-        </mxCell>
-        
-        <!-- Messages with proper spacing -->
-        <mxCell id="msg3-1" value="1️⃣ Enters google/tensorflow" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#6c8ebf;rounded=1;" edge="1" parent="1">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="85" y="180" as="sourcePoint" />
-            <mxPoint x="205" y="180" as="targetPoint" />
-            <mxPoint y="-10" as="offset" />
-          </mxGeometry>
-        </mxCell>
-        
-        <mxCell id="msg3-2" value="2️⃣ GET /api/analyze" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#6c8ebf;rounded=1;" edge="1" parent="1">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="205" y="220" as="sourcePoint" />
-            <mxPoint x="365" y="220" as="targetPoint" />
-            <mxPoint y="-10" as="offset" />
-          </mxGeometry>
-        </mxCell>
-        
-        <mxCell id="msg3-3" value="3️⃣ analyze(request)" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#d6b656;rounded=1;" edge="1" parent="1">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="365" y="260" as="sourcePoint" />
-            <mxPoint x="540" y="260" as="targetPoint" />
-            <mxPoint y="-10" as="offset" />
-          </mxGeometry>
-        </mxCell>
-        
-        <mxCell id="msg3-4" value="4️⃣ get(&quot;google:tensorflow&quot;)" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#b85450;rounded=1;" edge="1" parent="1">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="540" y="300" as="sourcePoint" />
-            <mxPoint x="710" y="300" as="targetPoint" />
-            <mxPoint y="-10" as="offset" />
-          </mxGeometry>
-        </mxCell>
-        
-        <mxCell id="msg3-5" value="❌ MISS (expired 15 min ago)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#b85450;rounded=1;" edge="1" parent="1">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="710" y="340" as="sourcePoint" />
-            <mxPoint x="540" y="340" as="targetPoint" />
-            <mxPoint y="-10" as="offset" />
-          </mxGeometry>
-        </mxCell>
-        
-        <mxCell id="msg3-6" value="5️⃣ fetchSupportingDataParallel()" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#9673a6;rounded=1;" edge="1" parent="1">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="540" y="380" as="sourcePoint" />
-            <mxPoint x="880" y="380" as="targetPoint" />
-            <mxPoint y="-10" as="offset" />
-          </mxGeometry>
-        </mxCell>
-        
-        <mxCell id="msg3-7" value="6️⃣ GET /repos/google/tensorflow" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#b85450;rounded=1;" edge="1" parent="1">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="880" y="420" as="sourcePoint" />
-            <mxPoint x="1050" y="420" as="targetPoint" />
-            <mxPoint y="-10" as="offset" />
-          </mxGeometry>
-        </mxCell>
-        
-        <!-- Error Response -->
-        <mxCell id="error-box" value="💥 GitHub Down&#xa;503 Service Unavailable&#xa;Timeout / Connection refused" style="shape=hexagon;perimeter=hexagonPerimeter2;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="980" y="450" width="140" height="80" as="geometry" />
-        </mxCell>
-        
-        <mxCell id="msg3-8" value="❌ GitHubApiException (503)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#b85450;rounded=1;" edge="1" parent="1">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="1050" y="540" as="sourcePoint" />
-            <mxPoint x="880" y="540" as="targetPoint" />
-            <mxPoint y="-10" as="offset" />
-          </mxGeometry>
-        </mxCell>
-        
-        <mxCell id="msg3-9" value="❌ throw GitHubApiException" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#b85450;rounded=1;" edge="1" parent="1">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="880" y="580" as="sourcePoint" />
-            <mxPoint x="540" y="580" as="targetPoint" />
-            <mxPoint y="-10" as="offset" />
-          </mxGeometry>
-        </mxCell>
-        
-        <!-- Try Stale Cache -->
-        <mxCell id="msg3-10" value="7️⃣ getStale(&quot;google:tensorflow&quot;)" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#d79b00;rounded=1;" edge="1" parent="1">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="540" y="620" as="sourcePoint" />
-            <mxPoint x="710" y="620" as="targetPoint" />
-            <mxPoint y="-10" as="offset" />
-          </mxGeometry>
-        </mxCell>
-        
-        <!-- Stale Cache Box -->
-        <mxCell id="stale-cache-box" value="🕰️ Stale Cache Lookup&#xa;Ignore TTL, return if exists&#xa;Entry found (15 min old)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=2;align=left;verticalAlign=top;spacing=10;" vertex="1" parent="1">
-          <mxGeometry x="650" y="650" width="120" height="90" as="geometry" />
-        </mxCell>
-        
-        <mxCell id="msg3-11" value="✅ AnalysisResponse&lt;br&gt;{source: &quot;STALE&quot;, cachedAt: &quot;09:45&quot;}" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#d79b00;rounded=1;" edge="1" parent="1">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="710" y="750" as="sourcePoint" />
-            <mxPoint x="540" y="750" as="targetPoint" />
-            <mxPoint y="-10" as="offset" />
-          </mxGeometry>
-        </mxCell>
-        
-        <mxCell id="msg3-12" value="✅ 200 OK {source: &quot;STALE&quot;, notice: &quot;GitHub unreachable...&quot;}" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#d6b656;rounded=1;" edge="1" parent="1">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="540" y="790" as="sourcePoint" />
-            <mxPoint x="365" y="790" as="targetPoint" />
-            <mxPoint y="-10" as="offset" />
-          </mxGeometry>
-        </mxCell>
-        
-        <mxCell id="msg3-13" value="8️⃣ 200 OK {source: &quot;STALE&quot;}" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#6c8ebf;rounded=1;" edge="1" parent="1">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="365" y="830" as="sourcePoint" />
-            <mxPoint x="205" y="830" as="targetPoint" />
-            <mxPoint y="-10" as="offset" />
-          </mxGeometry>
-        </mxCell>
-        
-        <mxCell id="msg3-14" value="9️⃣ Dashboard + ⚠️ &quot;Showing old data (15 min)&quot;" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#6c8ebf;rounded=1;" edge="1" parent="1">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="205" y="870" as="sourcePoint" />
-            <mxPoint x="85" y="870" as="targetPoint" />
-            <mxPoint y="-10" as="offset" />
-          </mxGeometry>
-        </mxCell>
-      </root>
-    </mxGraphModel>
-  </diagram>
-  <diagram name="🔌 SD-04: Offline Mode Analysis" id="sequence-4">
-    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1150" background="#F5F5F5" shadow="1">
-      <root>
-        <mxCell id="0" />
-        <mxCell id="1" parent="0" />
-        
-        <!-- Title Banner -->
-        <mxCell id="title-banner-4" value="🔌 Scenario 4: User Toggles Offline → Analyzes Repo (Data from Backend Cache)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;fontSize=14;align=center;" vertex="1" parent="1">
-          <mxGeometry x="40" y="10" width="1500" height="40" as="geometry" />
-        </mxCell>
-        
-        <!-- Actors and Lifelines -->
-        <mxCell id="user4" value="👤 User" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;" vertex="1" parent="1">
-          <mxGeometry x="70" y="80" width="30" height="60" as="geometry" />
-        </mxCell>
-        
-        <mxCell id="ui4" value="🖥️ React UI" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="150" y="80" width="110" height="1000" as="geometry" />
-        </mxCell>
-        
-        <mxCell id="context4" value="📦 OfflineContext&lt;br&gt;(State)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="300" y="80" width="130" height="1000" as="geometry" />
-        </mxCell>
-        
-        <mxCell id="storage4" value="💾 sessionStorage&lt;br&gt;(Browser)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#f5f5f5;strokeColor=#666666;strokeWidth=2;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="470" y="80" width="130" height="1000" as="geometry" />
-        </mxCell>
-        
-        <mxCell id="http4" value="🔌 httpClient&lt;br&gt;(Interceptor)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#e1d5e7;strokeColor=#9673a6;strokeWidth=2;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="640" y="80" width="120" height="1000" as="geometry" />
-        </mxCell>
-        
-        <mxCell id="ctrl4" value="🎯 Controller" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="800" y="80" width="120" height="1000" as="geometry" />
-        </mxCell>
-        
-        <mxCell id="service4" value="⚙️ AnalyzerService" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="960" y="80" width="140" height="1000" as="geometry" />
-        </mxCell>
-        
-        <mxCell id="cache4" value="🗄️ InMemoryCache&lt;br&gt;(Backend JVM)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=2;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="1140" y="80" width="140" height="1000" as="geometry" />
-        </mxCell>
-        
-        <mxCell id="github4" value="🐙 GitHub API&lt;br&gt;❌ NOT CALLED" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#f5f5f5;strokeColor=#666666;strokeWidth=2;fontStyle=1;dashed=1;dashPattern=8 8;" vertex="1" parent="1">
-          <mxGeometry x="1320" y="80" width="130" height="1000" as="geometry" />
-        </mxCell>
-        
-        <!-- Phase 1: Toggle Offline -->
-        <mxCell id="phase1-label" value="📍 PHASE 1: User Toggles Offline Mode" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;align=left;spacing=10;" vertex="1" parent="1">
-          <mxGeometry x="40" y="170" width="400" height="30" as="geometry" />
-        </mxCell>
-        
-        <mxCell id="msg4-1" value="1️⃣ Click &quot;Go Offline&quot; toggle" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#6c8ebf;rounded=1;" edge="1" parent="1">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="85" y="220" as="sourcePoint" />
-            <mxPoint x="205" y="220" as="targetPoint" />
-            <mxPoint y="-10" as="offset" />
-          </mxGeometry>
-        </mxCell>
-        
-        <mxCell id="msg4-2" value="2️⃣ toggleOffline()" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#6c8ebf;rounded=1;" edge="1" parent="1">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="205" y="260" as="sourcePoint" />
-            <mxPoint x="365" y="260" as="targetPoint" />
-            <mxPoint y="-10" as="offset" />
-          </mxGeometry>
-        </mxCell>
-        
-        <mxCell id="msg4-3" value="3️⃣ setItem('offlineMode', 'true')" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#666666;rounded=1;" edge="1" parent="1">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="365" y="300" as="sourcePoint" />
-            <mxPoint x="535" y="300" as="targetPoint" />
-            <mxPoint y="-10" as="offset" />
-          </mxGeometry>
-        </mxCell>
-        
-        <mxCell id="msg4-4" value="✅ Stored" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#666666;rounded=1;" edge="1" parent="1">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="535" y="340" as="sourcePoint" />
-            <mxPoint x="365" y="340" as="targetPoint" />
-            <mxPoint y="-10" as="offset" />
-          </mxGeometry>
-        </mxCell>
-        
-        <mxCell id="msg4-5" value="4️⃣ State: isOffline = true" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#6c8ebf;rounded=1;" edge="1" parent="1">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="365" y="380" as="sourcePoint" />
-            <mxPoint x="205" y="380" as="targetPoint" />
-            <mxPoint y="-10" as="offset" />
-          </mxGeometry>
-        </mxCell>
-        
-        <mxCell id="msg4-6" value="5️⃣ Display 🔌 Offline badge" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#6c8ebf;rounded=1;" edge="1" parent="1">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="205" y="420" as="sourcePoint" />
-            <mxPoint x="85" y="420" as="targetPoint" />
-            <mxPoint y="-10" as="offset" />
-          </mxGeometry>
-        </mxCell>
-        
-        <!-- Phase 2: Analyze in Offline Mode -->
-        <mxCell id="phase2-label" value="📍 PHASE 2: Analyze Repository in Offline Mode" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;align=left;spacing=10;" vertex="1" parent="1">
-          <mxGeometry x="40" y="470" width="450" height="30" as="geometry" />
-        </mxCell>
-        
-        <mxCell id="msg4-7" value="6️⃣ Enter facebook/react + Click Analyze" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#6c8ebf;rounded=1;" edge="1" parent="1">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="85" y="520" as="sourcePoint" />
-            <mxPoint x="205" y="520" as="targetPoint" />
-            <mxPoint y="-10" as="offset" />
-          </mxGeometry>
-        </mxCell>
-        
-        <mxCell id="msg4-8" value="7️⃣ analyzeRepo('facebook', 'react')" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#9673a6;rounded=1;" edge="1" parent="1">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="205" y="560" as="sourcePoint" />
-            <mxPoint x="700" y="560" as="targetPoint" />
-            <mxPoint y="-10" as="offset" />
-          </mxGeometry>
-        </mxCell>
-        
-        <!-- Interceptor reads sessionStorage -->
-        <mxCell id="msg4-9" value="8️⃣ getItem('offlineMode')" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#666666;rounded=1;" edge="1" parent="1">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="700" y="600" as="sourcePoint" />
-            <mxPoint x="535" y="600" as="targetPoint" />
-            <mxPoint y="-10" as="offset" />
-          </mxGeometry>
-        </mxCell>
-        
-        <mxCell id="msg4-10" value="✅ Returns 'true'" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#666666;rounded=1;" edge="1" parent="1">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="535" y="640" as="sourcePoint" />
-            <mxPoint x="700" y="640" as="targetPoint" />
-            <mxPoint y="-10" as="offset" />
-          </mxGeometry>
-        </mxCell>
-        
-        <!-- Note Box -->
-        <mxCell id="note4-1" value="📨 Request Interceptor&#xa;Reads toggle state from&#xa;sessionStorage and adds&#xa;X-Offline-Mode header" style="shape=note;whiteSpace=wrap;html=1;size=14;verticalAlign=top;align=left;spacing=10;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=2;fontSize=10;" vertex="1" parent="1">
-          <mxGeometry x="40" y="600" width="200" height="100" as="geometry" />
-        </mxCell>
-        
-        <mxCell id="msg4-11" value="9️⃣ GET /api/analyze?owner=facebook&amp;repo=react&lt;br&gt;Header: X-Offline-Mode: true" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#9673a6;rounded=1;" edge="1" parent="1">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="700" y="680" as="sourcePoint" />
-            <mxPoint x="860" y="680" as="targetPoint" />
-            <mxPoint y="-10" as="offset" />
-          </mxGeometry>
-        </mxCell>
-        
-        <mxCell id="msg4-12" value="1️⃣0️⃣ analyze(request{offlineMode=true})" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#d6b656;rounded=1;" edge="1" parent="1">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="860" y="720" as="sourcePoint" />
-            <mxPoint x="1030" y="720" as="targetPoint" />
-            <mxPoint y="-10" as="offset" />
-          </mxGeometry>
-        </mxCell>
-        
-        <!-- Service checks offline mode -->
-        <mxCell id="offline-check" value="🚦 Offline Mode Check&#xa;if (offlineMode == true)&#xa;→ Call getOfflineFallback()" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=2;align=left;verticalAlign=top;spacing=10;" vertex="1" parent="1">
-          <mxGeometry x="960" y="750" width="140" height="90" as="geometry" />
-        </mxCell>
-        
-        <mxCell id="msg4-13" value="1️⃣1️⃣ get(&quot;facebook:react&quot;)" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#b85450;rounded=1;" edge="1" parent="1">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="1030" y="850" as="sourcePoint" />
-            <mxPoint x="1210" y="850" as="targetPoint" />
-            <mxPoint y="-10" as="offset" />
-          </mxGeometry>
-        </mxCell>
-        
-        <!-- Cache lookup box -->
-        <mxCell id="cache-lookup" value="💾 Cache Lookup&#xa;Check ConcurrentHashMap&#xa;TTL check: expired?" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=2;align=left;verticalAlign=top;spacing=10;" vertex="1" parent="1">
-          <mxGeometry x="1140" y="880" width="140" height="80" as="geometry" />
-        </mxCell>
-        
-        <mxCell id="msg4-14" value="✅ HIT - AnalysisResponse&lt;br&gt;{source: &quot;CACHE&quot;, cachedAt: &quot;09:55&quot;}" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#b85450;rounded=1;" edge="1" parent="1">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="1210" y="970" as="sourcePoint" />
-            <mxPoint x="1030" y="970" as="targetPoint" />
-            <mxPoint y="-10" as="offset" />
-          </mxGeometry>
-        </mxCell>
-        
-        <!-- Key Insight Note -->
-        <mxCell id="note4-key" value="💡 KEY INSIGHT&#xa;&#xa;Data comes from BACKEND&#xa;InMemoryCache (JVM heap),&#xa;NOT from frontend!&#xa;&#xa;sessionStorage only stores&#xa;toggle state (&quot;true&quot;/&quot;false&quot;)" style="shape=note;whiteSpace=wrap;html=1;size=14;verticalAlign=top;align=left;spacing=10;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;fontSize=11;" vertex="1" parent="1">
-          <mxGeometry x="1320" y="800" width="230" height="180" as="geometry" />
-        </mxCell>
-        
-        <mxCell id="msg4-15" value="✅ 200 OK {source: &quot;CACHE&quot;, ...}" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#d6b656;rounded=1;" edge="1" parent="1">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="1030" y="1010" as="sourcePoint" />
-            <mxPoint x="860" y="1010" as="targetPoint" />
-            <mxPoint y="-10" as="offset" />
-          </mxGeometry>
-        </mxCell>
-        
-        <mxCell id="msg4-16" value="1️⃣2️⃣ 200 OK {source: &quot;CACHE&quot;}" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#9673a6;rounded=1;" edge="1" parent="1">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="860" y="1050" as="sourcePoint" />
-            <mxPoint x="700" y="1050" as="targetPoint" />
-            <mxPoint y="-10" as="offset" />
-          </mxGeometry>
-        </mxCell>
-        
-        <mxCell id="msg4-17" value="1️⃣3️⃣ AnalysisResponse" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#6c8ebf;rounded=1;" edge="1" parent="1">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="700" y="1090" as="sourcePoint" />
-            <mxPoint x="205" y="1090" as="targetPoint" />
-            <mxPoint y="-10" as="offset" />
-          </mxGeometry>
-        </mxCell>
-        
-        <mxCell id="msg4-18" value="1️⃣4️⃣ Dashboard + ⚠️ &quot;Offline. Cached 5 min ago&quot;" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#6c8ebf;rounded=1;" edge="1" parent="1">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="205" y="1130" as="sourcePoint" />
-            <mxPoint x="85" y="1130" as="targetPoint" />
-            <mxPoint y="-10" as="offset" />
-          </mxGeometry>
-        </mxCell>
-        
-        <!-- Summary Box -->
-        <mxCell id="summary-box" value="📊 SUMMARY: Offline Mode Data Flow&#xa;&#xa;1. Toggle stored in browser sessionStorage (&quot;true&quot;)&#xa;2. HTTP interceptor reads toggle, adds X-Offline-Mode header&#xa;3. Backend reads header, sets offlineMode flag&#xa;4. Service checks BACKEND cache (InMemoryCache in JVM)&#xa;5. Data returned from backend cache (NOT frontend storage)&#xa;6. GitHub API never called in offline mode" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;align=left;verticalAlign=top;spacing=10;fontSize=11;" vertex="1" parent="1">
-          <mxGeometry x="40" y="1180" width="1510" height="100" as="geometry" />
-        </mxCell>
-      </root>
-    </mxGraphModel>
-  </diagram>
-</mxfile>
+<mxfile host="app.diagrams.net" pages="4"><diagram name="🟢 SD-01: Happy Path (Cache Miss)" id="sequence-1"><mxGraphModel grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1700" pageHeight="1400" background="#F5F5F5" math="0" shadow="1"><root><mxCell id="0"/><mxCell id="1" parent="0"/><mxCell id="sequence-1-title" parent="1" vertex="1" value="🟢 Scenario 1: Analyze Repository - Happy Path (Cache Miss → GitHub API → Cache Store)" style="whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;rounded=1;fontStyle=1;fontSize=14;align=center;"><mxGeometry x="40" y="10" width="1620" height="40" as="geometry"/></mxCell>
+<mxCell id="sequence-1-u" parent="1" vertex="1" value="👤 User" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;"><mxGeometry x="70" y="80" width="30" height="60" as="geometry"/></mxCell>
+<mxCell id="sequence-1-ui" parent="1" vertex="1" value="🖥️ React UI&lt;br&gt;(analyzerApi + cacheService)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;fontStyle=1;"><mxGeometry x="140" y="80" width="150" height="1200" as="geometry"/></mxCell>
+<mxCell id="sequence-1-ctrl" parent="1" vertex="1" value="🎯 AnalyzerController" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;fontStyle=1;"><mxGeometry x="320" y="80" width="130" height="1200" as="geometry"/></mxCell>
+<mxCell id="sequence-1-svc" parent="1" vertex="1" value="⚙️ AnalyzerService" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;fontStyle=1;"><mxGeometry x="480" y="80" width="140" height="1200" as="geometry"/></mxCell>
+<mxCell id="sequence-1-cache" parent="1" vertex="1" value="🗄️ InMemoryCacheService&lt;br&gt;(Backend JVM)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=2;fontStyle=1;"><mxGeometry x="650" y="80" width="150" height="1200" as="geometry"/></mxCell>
+<mxCell id="sequence-1-gh" parent="1" vertex="1" value="🔌 GitHubApiClient&lt;br&gt;(WebClient)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#e1d5e7;strokeColor=#9673a6;strokeWidth=2;fontStyle=1;"><mxGeometry x="830" y="80" width="140" height="1200" as="geometry"/></mxCell>
+<mxCell id="sequence-1-api" parent="1" vertex="1" value="🐙 GitHub API" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;fontStyle=1;"><mxGeometry x="1000" y="80" width="110" height="1200" as="geometry"/></mxCell>
+<mxCell id="sequence-1-score" parent="1" vertex="1" value="🎯 HealthScoreCalculator" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;fontStyle=1;"><mxGeometry x="1140" y="80" width="150" height="1200" as="geometry"/></mxCell>
+<mxCell id="sequence-1-alert" parent="1" vertex="1" value="⚠️ AlertEngine" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;fontStyle=1;"><mxGeometry x="1320" y="80" width="110" height="1200" as="geometry"/></mxCell>
+<mxCell id="sequence-1-trend" parent="1" vertex="1" value="📈 TrendService&lt;br&gt;(in-memory)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;fontStyle=1;"><mxGeometry x="1460" y="80" width="130" height="1200" as="geometry"/></mxCell>
+<mxCell id="sequence-1-m1" parent="1" edge="1" value="1️⃣ Enter facebook/react" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#6c8ebf;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="85" y="180" as="sourcePoint"/><mxPoint x="215" y="180" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-1-m2" parent="1" edge="1" value="2️⃣ GET /api/analyze?owner=facebook&amp;repo=react" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#6c8ebf;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="215" y="220" as="sourcePoint"/><mxPoint x="385" y="220" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-1-m3" parent="1" edge="1" value="3️⃣ analyze(request)" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#d6b656;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="385" y="260" as="sourcePoint"/><mxPoint x="550" y="260" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-1-m4" parent="1" edge="1" value="4️⃣ get(&quot;facebook:react&quot;)" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#b85450;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="550" y="300" as="sourcePoint"/><mxPoint x="725" y="300" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-1-m5" parent="1" edge="1" value="❌ MISS" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#b85450;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="725" y="340" as="sourcePoint"/><mxPoint x="550" y="340" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-1-m6" parent="1" edge="1" value="5️⃣ fetchRepoDetails() — sequential, REQUIRED" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#9673a6;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="550" y="380" as="sourcePoint"/><mxPoint x="900" y="380" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-1-m7" parent="1" edge="1" value="6️⃣ GET /repos/facebook/react" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#82b366;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="900" y="420" as="sourcePoint"/><mxPoint x="1055" y="420" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-1-m8" parent="1" edge="1" value="✅ RepoDetails JSON (404 → RepoNotFoundException)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#82b366;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="1055" y="460" as="sourcePoint"/><mxPoint x="900" y="460" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-1-m9" parent="1" edge="1" value="✅ RepoDetailsDTO" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#9673a6;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="900" y="500" as="sourcePoint"/><mxPoint x="550" y="500" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-1-m10" parent="1" edge="1" value="7️⃣ fetchSupportingDataParallel() — Mono.zip" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#9673a6;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="550" y="540" as="sourcePoint"/><mxPoint x="900" y="540" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-1-m11" parent="1" edge="1" value="8️⃣ GET /stats/contributors (202 → retry 3×, 2s)" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#82b366;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="900" y="580" as="sourcePoint"/><mxPoint x="1055" y="580" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-1-m12" parent="1" edge="1" value="9️⃣ GET /languages" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#82b366;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="900" y="620" as="sourcePoint"/><mxPoint x="1055" y="620" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-1-m13" parent="1" edge="1" value="🔟 GET /commits?per_page=5" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#82b366;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="900" y="660" as="sourcePoint"/><mxPoint x="1055" y="660" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-1-m14" parent="1" edge="1" value="1️⃣1️⃣ GET /contents" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#82b366;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="900" y="700" as="sourcePoint"/><mxPoint x="1055" y="700" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-1-m15" parent="1" edge="1" value="✅ 4 responses (each .onErrorReturn(empty))" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#82b366;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="1055" y="740" as="sourcePoint"/><mxPoint x="900" y="740" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-1-m16" parent="1" edge="1" value="✅ SupportingData" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#9673a6;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="900" y="780" as="sourcePoint"/><mxPoint x="550" y="780" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-1-m17" parent="1" edge="1" value="1️⃣2️⃣ calculate(repoData)" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#d6b656;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="550" y="820" as="sourcePoint"/><mxPoint x="1215" y="820" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-1-m18" parent="1" edge="1" value="✅ HealthScore (score, grade)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#d6b656;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="1215" y="860" as="sourcePoint"/><mxPoint x="550" y="860" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-1-m19" parent="1" edge="1" value="1️⃣3️⃣ evaluate(repoData)" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#d6b656;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="550" y="900" as="sourcePoint"/><mxPoint x="1375" y="900" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-1-m20" parent="1" edge="1" value="✅ List&lt;Alert&gt;" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#d6b656;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="1375" y="940" as="sourcePoint"/><mxPoint x="550" y="940" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sd1-enrich" parent="1" vertex="1" value="1️⃣4️⃣ Enrich: language % + HATEOAS links" style="whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;rounded=1;fontStyle=2;align=left;verticalAlign=top;spacing=10;"><mxGeometry x="480" y="970" width="320" height="30" as="geometry"/></mxCell>
+<mxCell id="sequence-1-m21" parent="1" edge="1" value="1️⃣5️⃣ put(&quot;facebook:react&quot;, response) TTL=10m, stale=+60m" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#b85450;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="550" y="1020" as="sourcePoint"/><mxPoint x="725" y="1020" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-1-m22" parent="1" edge="1" value="1️⃣6️⃣ recordSnapshot() (non-fatal)" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#d6b656;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="550" y="1060" as="sourcePoint"/><mxPoint x="1525" y="1060" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-1-m23" parent="1" edge="1" value="✅ AnalysisResponse" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#d6b656;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="550" y="1100" as="sourcePoint"/><mxPoint x="385" y="1100" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-1-m24" parent="1" edge="1" value="1️⃣7️⃣ 200 OK {source: &quot;LIVE&quot;, ...}" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#6c8ebf;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="385" y="1140" as="sourcePoint"/><mxPoint x="215" y="1140" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sd1-fe" parent="1" vertex="1" value="1️⃣8️⃣ cacheService.set(key, data) → localStorage (TTL 60m) — used later by Offline Mode (SD-04)" style="whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;rounded=1;fontStyle=2;align=left;verticalAlign=top;spacing=10;"><mxGeometry x="140" y="1170" width="560" height="30" as="geometry"/></mxCell>
+<mxCell id="sequence-1-m25" parent="1" edge="1" value="1️⃣9️⃣ Render Dashboard (source=LIVE)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#6c8ebf;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="215" y="1220" as="sourcePoint"/><mxPoint x="85" y="1220" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sd1-n1" parent="1" vertex="1" value="⚡ Two-step fetch&#xa;1. /repos first (fail fast on 404)&#xa;2. Then 4 optional endpoints in parallel:&#xa;• /stats/contributors&#xa;• /languages&#xa;• /commits?per_page=5&#xa;• /contents" style="whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;shape=note;size=14;verticalAlign=top;align=left;spacing=10;fontStyle=2;fontSize=11;"><mxGeometry x="1140" y="380" width="300" height="150" as="geometry"/></mxCell></root></mxGraphModel></diagram><diagram name="✅ SD-02: Cache Hit (Fast Path)" id="sequence-2"><mxGraphModel grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1300" pageHeight="700" background="#F5F5F5" math="0" shadow="1"><root><mxCell id="0"/><mxCell id="1" parent="0"/><mxCell id="sequence-2-title" parent="1" vertex="1" value="✅ Scenario 2: Backend Cache Hit (Online Mode) - No GitHub API Call" style="whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;rounded=1;fontStyle=1;fontSize=14;align=center;"><mxGeometry x="40" y="10" width="1220" height="40" as="geometry"/></mxCell>
+<mxCell id="sequence-2-u" parent="1" vertex="1" value="👤 User" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;"><mxGeometry x="70" y="80" width="30" height="60" as="geometry"/></mxCell>
+<mxCell id="sequence-2-ui" parent="1" vertex="1" value="🖥️ React UI" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;fontStyle=1;"><mxGeometry x="150" y="80" width="110" height="500" as="geometry"/></mxCell>
+<mxCell id="sequence-2-ctrl" parent="1" vertex="1" value="🎯 Controller" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;fontStyle=1;"><mxGeometry x="300" y="80" width="130" height="500" as="geometry"/></mxCell>
+<mxCell id="sequence-2-svc" parent="1" vertex="1" value="⚙️ AnalyzerService" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;fontStyle=1;"><mxGeometry x="470" y="80" width="140" height="500" as="geometry"/></mxCell>
+<mxCell id="sequence-2-cache" parent="1" vertex="1" value="🗄️ InMemoryCacheService" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=2;fontStyle=1;"><mxGeometry x="650" y="80" width="150" height="500" as="geometry"/></mxCell>
+<mxCell id="sequence-2-api" parent="1" vertex="1" value="🐙 GitHub API&lt;br&gt;❌ NOT CALLED" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#f5f5f5;strokeColor=#666666;strokeWidth=2;fontStyle=1;dashed=1;dashPattern=8 8;"><mxGeometry x="840" y="80" width="120" height="500" as="geometry"/></mxCell>
+<mxCell id="sequence-2-m1" parent="1" edge="1" value="1️⃣ Enter facebook/react (again, online)" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#6c8ebf;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="85" y="180" as="sourcePoint"/><mxPoint x="205" y="180" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-2-m2" parent="1" edge="1" value="2️⃣ GET /api/analyze?owner=facebook&amp;repo=react" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#6c8ebf;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="205" y="220" as="sourcePoint"/><mxPoint x="365" y="220" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-2-m3" parent="1" edge="1" value="3️⃣ analyze(request)" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#d6b656;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="365" y="260" as="sourcePoint"/><mxPoint x="540" y="260" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-2-m4" parent="1" edge="1" value="4️⃣ get(&quot;facebook:react&quot;)" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#b85450;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="540" y="300" as="sourcePoint"/><mxPoint x="725" y="300" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-2-m5" parent="1" edge="1" value="✅ HIT (&lt; 10 min old)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#b85450;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="725" y="340" as="sourcePoint"/><mxPoint x="540" y="340" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-2-m6" parent="1" edge="1" value="✅ AnalysisResponse {source: &quot;CACHE&quot;, cachedAt}" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#d6b656;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="540" y="380" as="sourcePoint"/><mxPoint x="365" y="380" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-2-m7" parent="1" edge="1" value="5️⃣ 200 OK {source: &quot;CACHE&quot;}" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#6c8ebf;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="365" y="420" as="sourcePoint"/><mxPoint x="205" y="420" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-2-m8" parent="1" edge="1" value="6️⃣ Dashboard + &quot;Cached X min ago&quot; badge" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#6c8ebf;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="205" y="460" as="sourcePoint"/><mxPoint x="85" y="460" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sd2-n" parent="1" vertex="1" value="⚡ Performance Benefit&#xa;• No GitHub call&#xa;• Served from backend JVM heap&#xa;• Fresh entry (&lt; 10 min)" style="whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;shape=note;size=14;verticalAlign=top;align=left;spacing=10;fontStyle=2;fontSize=11;"><mxGeometry x="1000" y="200" width="240" height="120" as="geometry"/></mxCell></root></mxGraphModel></diagram><diagram name="⚠️ SD-03: API Failure → Stale Cache" id="sequence-3"><mxGraphModel grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1450" pageHeight="1000" background="#F5F5F5" math="0" shadow="1"><root><mxCell id="0"/><mxCell id="1" parent="0"/><mxCell id="sequence-3-title" parent="1" vertex="1" value="⚠️ Scenario 3: GitHub API Down → Stale Cache Fallback (Online Mode)" style="whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;rounded=1;fontStyle=1;fontSize=14;align=center;"><mxGeometry x="40" y="10" width="1370" height="40" as="geometry"/></mxCell>
+<mxCell id="sequence-3-u" parent="1" vertex="1" value="👤 User" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;"><mxGeometry x="70" y="80" width="30" height="60" as="geometry"/></mxCell>
+<mxCell id="sequence-3-ui" parent="1" vertex="1" value="🖥️ React UI" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;fontStyle=1;"><mxGeometry x="150" y="80" width="110" height="800" as="geometry"/></mxCell>
+<mxCell id="sequence-3-ctrl" parent="1" vertex="1" value="🎯 Controller" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;fontStyle=1;"><mxGeometry x="300" y="80" width="130" height="800" as="geometry"/></mxCell>
+<mxCell id="sequence-3-svc" parent="1" vertex="1" value="⚙️ AnalyzerService" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;fontStyle=1;"><mxGeometry x="470" y="80" width="140" height="800" as="geometry"/></mxCell>
+<mxCell id="sequence-3-cache" parent="1" vertex="1" value="🗄️ InMemoryCacheService" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=2;fontStyle=1;"><mxGeometry x="650" y="80" width="150" height="800" as="geometry"/></mxCell>
+<mxCell id="sequence-3-gh" parent="1" vertex="1" value="🔌 GitHubApiClient" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#e1d5e7;strokeColor=#9673a6;strokeWidth=2;fontStyle=1;"><mxGeometry x="840" y="80" width="140" height="800" as="geometry"/></mxCell>
+<mxCell id="sequence-3-api" parent="1" vertex="1" value="🐙 GitHub API&lt;br&gt;❌ DOWN" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=2;fontStyle=1;dashed=1;dashPattern=8 8;"><mxGeometry x="1020" y="80" width="120" height="800" as="geometry"/></mxCell>
+<mxCell id="sequence-3-m1" parent="1" edge="1" value="1️⃣ Enter google/tensorflow" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#6c8ebf;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="85" y="180" as="sourcePoint"/><mxPoint x="205" y="180" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-3-m2" parent="1" edge="1" value="2️⃣ GET /api/analyze" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#6c8ebf;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="205" y="220" as="sourcePoint"/><mxPoint x="365" y="220" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-3-m3" parent="1" edge="1" value="3️⃣ analyze(request)" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#d6b656;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="365" y="260" as="sourcePoint"/><mxPoint x="540" y="260" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-3-m4" parent="1" edge="1" value="4️⃣ get(&quot;google:tensorflow&quot;)" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#b85450;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="540" y="300" as="sourcePoint"/><mxPoint x="725" y="300" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-3-m5" parent="1" edge="1" value="❌ MISS (fresh TTL expired 15 min ago)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#b85450;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="725" y="340" as="sourcePoint"/><mxPoint x="540" y="340" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-3-m6" parent="1" edge="1" value="5️⃣ fetchRepoDetails()" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#9673a6;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="540" y="380" as="sourcePoint"/><mxPoint x="910" y="380" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-3-m7" parent="1" edge="1" value="6️⃣ GET /repos/google/tensorflow" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#b85450;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="910" y="420" as="sourcePoint"/><mxPoint x="1080" y="420" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-3-m8" parent="1" edge="1" value="💥 5xx / timeout / 429 rate limit" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#b85450;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="1080" y="460" as="sourcePoint"/><mxPoint x="910" y="460" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-3-m9" parent="1" edge="1" value="❌ GitHubApiException / RateLimitExceededException" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#b85450;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="910" y="500" as="sourcePoint"/><mxPoint x="540" y="500" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-3-m10" parent="1" edge="1" value="7️⃣ getStale(&quot;google:tensorflow&quot;)" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#d79b00;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="540" y="540" as="sourcePoint"/><mxPoint x="725" y="540" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-3-m11" parent="1" edge="1" value="✅ Stale entry (within 60-min stale window)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#d79b00;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="725" y="580" as="sourcePoint"/><mxPoint x="540" y="580" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-3-m12" parent="1" edge="1" value="✅ {source: &quot;STALE&quot;, cachedAt, notice}" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#d6b656;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="540" y="620" as="sourcePoint"/><mxPoint x="365" y="620" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-3-m13" parent="1" edge="1" value="8️⃣ 200 OK {source: &quot;STALE&quot;}" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#6c8ebf;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="365" y="660" as="sourcePoint"/><mxPoint x="205" y="660" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-3-m14" parent="1" edge="1" value="9️⃣ Dashboard + ⚠️ &quot;Showing last saved data&quot;" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#6c8ebf;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="205" y="700" as="sourcePoint"/><mxPoint x="85" y="700" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sd3-alt" parent="1" vertex="1" value="❌ ALT: no stale entry → 503 Service Unavailable (GlobalExceptionHandler)&#xa;(404 Not Found is never degraded → returned as 404)" style="whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;rounded=1;fontStyle=2;align=left;verticalAlign=top;spacing=10;"><mxGeometry x="300" y="740" width="700" height="50" as="geometry"/></mxCell>
+<mxCell id="sd3-n" parent="1" vertex="1" value="🔄 Backend Degradation Ladder&#xa;1. Fresh cache (&lt; 10 min) → CACHE&#xa;2. Live GitHub → LIVE&#xa;3. Stale cache (10–70 min) → STALE ✅&#xa;4. Nothing → 503&#xa;&#xa;(Mock fallback not wired in backend)" style="whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;shape=note;size=14;verticalAlign=top;align=left;spacing=10;fontStyle=2;fontSize=11;"><mxGeometry x="1170" y="260" width="260" height="170" as="geometry"/></mxCell></root></mxGraphModel></diagram><diagram name="🔌 SD-04: Offline Mode (Frontend-only)" id="sequence-4"><mxGraphModel grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="2250" background="#F5F5F5" math="0" shadow="1"><root><mxCell id="0"/><mxCell id="1" parent="0"/><mxCell id="sequence-4-title" parent="1" vertex="1" value="🔌 Scenario 4: Offline Mode - Handled Entirely in Frontend (localStorage cache → demo mock data → error)" style="whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;rounded=1;fontStyle=1;fontSize=14;align=center;"><mxGeometry x="40" y="10" width="1720" height="40" as="geometry"/></mxCell>
+<mxCell id="sequence-4-u" parent="1" vertex="1" value="👤 User" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;"><mxGeometry x="70" y="80" width="30" height="60" as="geometry"/></mxCell>
+<mxCell id="sequence-4-ui" parent="1" vertex="1" value="🖥️ React UI" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;fontStyle=1;"><mxGeometry x="130" y="80" width="110" height="2050" as="geometry"/></mxCell>
+<mxCell id="sequence-4-ctx" parent="1" vertex="1" value="📦 OfflineModeContext" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;fontStyle=1;"><mxGeometry x="270" y="80" width="130" height="2050" as="geometry"/></mxCell>
+<mxCell id="sequence-4-aapi" parent="1" vertex="1" value="🔌 analyzerApi.js" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;fontStyle=1;"><mxGeometry x="430" y="80" width="130" height="2050" as="geometry"/></mxCell>
+<mxCell id="sequence-4-cs" parent="1" vertex="1" value="💾 cacheService.js" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#e1d5e7;strokeColor=#9673a6;strokeWidth=2;fontStyle=1;"><mxGeometry x="590" y="80" width="130" height="2050" as="geometry"/></mxCell>
+<mxCell id="sequence-4-ls" parent="1" vertex="1" value="🗄️ localStorage&lt;br&gt;(Browser)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#e1d5e7;strokeColor=#9673a6;strokeWidth=2;fontStyle=1;"><mxGeometry x="750" y="80" width="130" height="2050" as="geometry"/></mxCell>
+<mxCell id="sequence-4-mock" parent="1" vertex="1" value="🎭 Demo Mock Data&lt;br&gt;(Frontend)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#e1d5e7;strokeColor=#9673a6;strokeWidth=2;fontStyle=1;"><mxGeometry x="910" y="80" width="130" height="2050" as="geometry"/></mxCell>
+<mxCell id="sequence-4-http" parent="1" vertex="1" value="🌐 httpClient&lt;br&gt;(Axios)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;fontStyle=1;"><mxGeometry x="1070" y="80" width="120" height="2050" as="geometry"/></mxCell>
+<mxCell id="sequence-4-be" parent="1" vertex="1" value="🎯 Backend API&lt;br&gt;(Spring Boot)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;fontStyle=1;"><mxGeometry x="1220" y="80" width="130" height="2050" as="geometry"/></mxCell>
+<mxCell id="sequence-4-api" parent="1" vertex="1" value="🐙 GitHub API" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;fontStyle=1;"><mxGeometry x="1380" y="80" width="120" height="2050" as="geometry"/></mxCell>
+<mxCell id="p1" parent="1" vertex="1" value="📍 PHASE 1: Online Mode - Analyze &amp; Populate Frontend Cache" style="whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;rounded=1;fontStyle=1;align=left;spacing=10;"><mxGeometry x="40" y="170" width="620" height="30" as="geometry"/></mxCell>
+<mxCell id="sequence-4-m1" parent="1" edge="1" value="1️⃣ Analyze &quot;facebook/react&quot;" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#6c8ebf;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="85" y="220" as="sourcePoint"/><mxPoint x="185" y="220" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-4-m2" parent="1" edge="1" value="2️⃣ analyzeRepo('facebook','react')" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#6c8ebf;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="185" y="260" as="sourcePoint"/><mxPoint x="495" y="260" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-4-m3" parent="1" edge="1" value="3️⃣ Pre-flight: isOfflineMode()" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#6c8ebf;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="495" y="300" as="sourcePoint"/><mxPoint x="335" y="300" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-4-m4" parent="1" edge="1" value="➡️ false" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#6c8ebf;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="335" y="340" as="sourcePoint"/><mxPoint x="495" y="340" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-4-m5" parent="1" edge="1" value="4️⃣ GET /api/analyze" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#6c8ebf;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="495" y="380" as="sourcePoint"/><mxPoint x="1130" y="380" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-4-m6" parent="1" edge="1" value="5️⃣ HTTP GET (no offline header)" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#d6b656;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="1130" y="420" as="sourcePoint"/><mxPoint x="1285" y="420" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-4-m7" parent="1" edge="1" value="6️⃣ Fetch repo data (SD-01 / SD-02 / SD-03)" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#82b366;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="1285" y="460" as="sourcePoint"/><mxPoint x="1440" y="460" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-4-m8" parent="1" edge="1" value="✅ Repository data" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#82b366;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="1440" y="500" as="sourcePoint"/><mxPoint x="1285" y="500" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-4-m9" parent="1" edge="1" value="✅ 200 OK {source: LIVE | CACHE | STALE}" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#d6b656;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="1285" y="540" as="sourcePoint"/><mxPoint x="1130" y="540" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-4-m10" parent="1" edge="1" value="✅ response.data" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#6c8ebf;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="1130" y="580" as="sourcePoint"/><mxPoint x="495" y="580" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-4-m11" parent="1" edge="1" value="7️⃣ set(&quot;facebook:react&quot;, data)" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#9673a6;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="495" y="620" as="sourcePoint"/><mxPoint x="655" y="620" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-4-m12" parent="1" edge="1" value="8️⃣ setItem(key, {data, timestamp}) TTL=60m" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#9673a6;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="655" y="660" as="sourcePoint"/><mxPoint x="815" y="660" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-4-m13" parent="1" edge="1" value="✅ data" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#6c8ebf;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="495" y="700" as="sourcePoint"/><mxPoint x="185" y="700" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-4-m14" parent="1" edge="1" value="9️⃣ Render Dashboard (source badge)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#6c8ebf;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="185" y="740" as="sourcePoint"/><mxPoint x="85" y="740" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="p2" parent="1" vertex="1" value="📍 PHASE 2: User Toggles Offline Mode" style="whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;rounded=1;fontStyle=1;align=left;spacing=10;"><mxGeometry x="40" y="790" width="620" height="30" as="geometry"/></mxCell>
+<mxCell id="sequence-4-m15" parent="1" edge="1" value="🔟 Click &quot;Offline Mode&quot; toggle" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#6c8ebf;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="85" y="840" as="sourcePoint"/><mxPoint x="185" y="840" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-4-m16" parent="1" edge="1" value="1️⃣1️⃣ setOffline(true)" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#6c8ebf;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="185" y="880" as="sourcePoint"/><mxPoint x="335" y="880" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-4-m17" parent="1" edge="1" value="1️⃣2️⃣ setItem(&quot;offlineMode&quot;, &quot;true&quot;)" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#9673a6;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="335" y="920" as="sourcePoint"/><mxPoint x="815" y="920" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-4-m18" parent="1" edge="1" value="✅ isOffline = true" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#6c8ebf;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="335" y="960" as="sourcePoint"/><mxPoint x="185" y="960" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-4-m19" parent="1" edge="1" value="1️⃣3️⃣ Show 🔌 Offline badge" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#6c8ebf;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="185" y="1000" as="sourcePoint"/><mxPoint x="85" y="1000" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="p3" parent="1" vertex="1" value="📍 PHASE 3: Offline Mode - Cache Hit" style="whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;rounded=1;fontStyle=1;align=left;spacing=10;"><mxGeometry x="40" y="1050" width="620" height="30" as="geometry"/></mxCell>
+<mxCell id="sequence-4-m20" parent="1" edge="1" value="1️⃣4️⃣ Analyze &quot;facebook/react&quot;" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#6c8ebf;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="85" y="1100" as="sourcePoint"/><mxPoint x="185" y="1100" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-4-m21" parent="1" edge="1" value="1️⃣5️⃣ analyzeRepo()" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#6c8ebf;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="185" y="1140" as="sourcePoint"/><mxPoint x="495" y="1140" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-4-m22" parent="1" edge="1" value="1️⃣6️⃣ Pre-flight: isOfflineMode()" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#6c8ebf;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="495" y="1180" as="sourcePoint"/><mxPoint x="335" y="1180" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-4-m23" parent="1" edge="1" value="➡️ TRUE → skip HTTP" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#6c8ebf;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="335" y="1220" as="sourcePoint"/><mxPoint x="495" y="1220" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-4-m24" parent="1" edge="1" value="1️⃣7️⃣ get(&quot;facebook:react&quot;)" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#9673a6;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="495" y="1260" as="sourcePoint"/><mxPoint x="655" y="1260" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-4-m25" parent="1" edge="1" value="1️⃣8️⃣ getItem(key) + TTL check" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#9673a6;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="655" y="1300" as="sourcePoint"/><mxPoint x="815" y="1300" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-4-m26" parent="1" edge="1" value="✅ Cached data (5 min old)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#9673a6;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="815" y="1340" as="sourcePoint"/><mxPoint x="655" y="1340" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-4-m27" parent="1" edge="1" value="✅ data" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#9673a6;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="655" y="1380" as="sourcePoint"/><mxPoint x="495" y="1380" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-4-m28" parent="1" edge="1" value="✅ data {source: CACHE (offline)}" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#6c8ebf;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="495" y="1420" as="sourcePoint"/><mxPoint x="185" y="1420" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-4-m29" parent="1" edge="1" value="1️⃣9️⃣ Dashboard + 🔌 &quot;Offline – cached 5 min ago&quot;" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#6c8ebf;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="185" y="1460" as="sourcePoint"/><mxPoint x="85" y="1460" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="p4" parent="1" vertex="1" value="📍 PHASE 4: Offline Mode - Cache Miss → Demo Mock Data / Error" style="whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;rounded=1;fontStyle=1;align=left;spacing=10;"><mxGeometry x="40" y="1510" width="620" height="30" as="geometry"/></mxCell>
+<mxCell id="sequence-4-m30" parent="1" edge="1" value="2️⃣0️⃣ Analyze &quot;microsoft/vscode&quot;" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#6c8ebf;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="85" y="1560" as="sourcePoint"/><mxPoint x="185" y="1560" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-4-m31" parent="1" edge="1" value="2️⃣1️⃣ analyzeRepo()" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#6c8ebf;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="185" y="1600" as="sourcePoint"/><mxPoint x="495" y="1600" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-4-m32" parent="1" edge="1" value="2️⃣2️⃣ Pre-flight: isOfflineMode()" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#6c8ebf;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="495" y="1640" as="sourcePoint"/><mxPoint x="335" y="1640" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-4-m33" parent="1" edge="1" value="➡️ TRUE → skip HTTP" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#6c8ebf;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="335" y="1680" as="sourcePoint"/><mxPoint x="495" y="1680" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-4-m34" parent="1" edge="1" value="2️⃣3️⃣ get(&quot;microsoft:vscode&quot;)" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#9673a6;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="495" y="1720" as="sourcePoint"/><mxPoint x="655" y="1720" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-4-m35" parent="1" edge="1" value="2️⃣4️⃣ getItem(key)" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#9673a6;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="655" y="1760" as="sourcePoint"/><mxPoint x="815" y="1760" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-4-m36" parent="1" edge="1" value="❌ null (not found / expired)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#b85450;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="815" y="1800" as="sourcePoint"/><mxPoint x="655" y="1800" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-4-m37" parent="1" edge="1" value="❌ null" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#b85450;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="655" y="1840" as="sourcePoint"/><mxPoint x="495" y="1840" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-4-m38" parent="1" edge="1" value="2️⃣5️⃣ getDemoData(&quot;microsoft/vscode&quot;)" style="html=1;verticalAlign=bottom;endArrow=block;strokeWidth=2;strokeColor=#9673a6;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="495" y="1880" as="sourcePoint"/><mxPoint x="975" y="1880" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="alt1" parent="1" vertex="1" value="✅ [ALT a] Demo data exists" style="whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;rounded=1;fontStyle=1;align=left;spacing=6;"><mxGeometry x="430" y="1910" width="610" height="30" as="geometry"/></mxCell>
+<mxCell id="sequence-4-m39" parent="1" edge="1" value="✅ Demo data" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#9673a6;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="975" y="1950" as="sourcePoint"/><mxPoint x="495" y="1950" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-4-m40" parent="1" edge="1" value="✅ data {source: MOCK}" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#6c8ebf;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="495" y="1990" as="sourcePoint"/><mxPoint x="185" y="1990" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-4-m41" parent="1" edge="1" value="2️⃣6️⃣ Dashboard + ⚪ &quot;Demo data – not real&quot;" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#6c8ebf;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="185" y="2030" as="sourcePoint"/><mxPoint x="85" y="2030" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="alt2" parent="1" vertex="1" value="❌ [ALT b] No demo data" style="whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;rounded=1;fontStyle=1;align=left;spacing=6;"><mxGeometry x="430" y="2060" width="610" height="30" as="geometry"/></mxCell>
+<mxCell id="sequence-4-m42" parent="1" edge="1" value="❌ none" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#b85450;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="975" y="2100" as="sourcePoint"/><mxPoint x="495" y="2100" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-4-m43" parent="1" edge="1" value="❌ throw OFFLINE_NO_CACHE" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#b85450;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="495" y="2140" as="sourcePoint"/><mxPoint x="185" y="2140" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="sequence-4-m44" parent="1" edge="1" value="2️⃣7️⃣ Error message + &quot;Go Online&quot; button" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeWidth=2;strokeColor=#b85450;rounded=1;"><mxGeometry relative="1" as="geometry"><mxPoint x="185" y="2180" as="sourcePoint"/><mxPoint x="85" y="2180" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="n-pre" parent="1" vertex="1" value="🚦 Pre-flight check&#xa;When offline, analyzerApi never calls httpClient → zero network calls" style="whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;shape=note;size=14;verticalAlign=top;align=left;spacing=10;fontStyle=2;fontSize=11;"><mxGeometry x="1540" y="700" width="240" height="90" as="geometry"/></mxCell>
+<mxCell id="n-ls" parent="1" vertex="1" value="🗄️ localStorage cache&#xa;• Persists across browser restart&#xa;• 60-minute TTL per entry&#xa;• Max 50 entries, LRU eviction" style="whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;shape=note;size=14;verticalAlign=top;align=left;spacing=10;fontStyle=2;fontSize=11;"><mxGeometry x="1540" y="800" width="240" height="110" as="geometry"/></mxCell>
+<mxCell id="n-nobe" parent="1" vertex="1" value="✅ Offline benefits&#xa;• Works without network&#xa;• No backend dependency&#xa;• Clear source label (CACHE / MOCK)&#xa;• Clear error when nothing available" style="whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;shape=note;size=14;verticalAlign=top;align=left;spacing=10;fontStyle=2;fontSize=11;"><mxGeometry x="1540" y="1300" width="240" height="130" as="geometry"/></mxCell>
+<mxCell id="n-chg" parent="1" vertex="1" value="🔄 Dec 2026 change&#xa;• Offline mode moved to frontend&#xa;• X-Offline-Mode header removed&#xa;• Backend has no offline logic&#xa;• sessionStorage → localStorage" style="whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;shape=note;size=14;verticalAlign=top;align=left;spacing=10;fontStyle=2;fontSize=11;"><mxGeometry x="1540" y="1620" width="240" height="130" as="geometry"/></mxCell>
+<mxCell id="n-gray" parent="1" vertex="1" value="ℹ️ In Phases 2–4, httpClient, Backend API and GitHub API are NOT called" style="whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;shape=note;size=14;verticalAlign=top;align=left;spacing=10;fontStyle=2;fontSize=11;"><mxGeometry x="1540" y="1770" width="240" height="80" as="geometry"/></mxCell></root></mxGraphModel></diagram></mxfile>

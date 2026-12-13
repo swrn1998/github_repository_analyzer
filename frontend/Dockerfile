@@ -9,8 +9,15 @@ RUN npm ci --silent
 
 # Copy source and build
 COPY . .
-ARG REACT_APP_API_BASE_URL=https://github-analyzer-api-niksoni.azurewebsites.net/api
+
+# Accept build arguments for APIM configuration
+ARG REACT_APP_API_BASE_URL=https://apim-github-analyzer-niksoni.azure-api.net/api
+ARG REACT_APP_APIM_SUBSCRIPTION_KEY
+
+# Set environment variables from build args
 ENV REACT_APP_API_BASE_URL=$REACT_APP_API_BASE_URL
+ENV REACT_APP_APIM_SUBSCRIPTION_KEY=$REACT_APP_APIM_SUBSCRIPTION_KEY
+
 RUN npm run build
 
 # ── Stage 2: Serve with nginx ──────────────────────────────────────────────────
